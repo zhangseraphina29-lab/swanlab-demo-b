@@ -47,11 +47,11 @@ export function savePermissionGroup(s,org,draft,id){const value=validateGroup(s,
 export function deletePermissionGroup(s,org,id){manager(s,org);const before=groupsFor(org).find(g=>g.id===id);if(!before)throw Error('权限组不存在');org.recycledPermissionGroups??=[];org.recycledPermissionGroups.push({...structuredClone(before),deletedAt:s.now});org.permissionGroups=groupsFor(org).filter(g=>g.id!==id);recordPermissionChange(s,org,'delete-group',before,null);}
 export function replaceDirectGrant(s,org,p,id){manager(s,org);if(!canAuthorize(org,p,s.user))throw Error('缺少该项目的授权管理权');if(!memberGroups(org,id).some(g=>g.projects[p.id]))throw Error('该成员没有可替换的权限组授权');if(!p.members[id])throw Error('直接授权已不存在');const before={projectId:p.id,userId:id,role:p.members[id]};delete p.members[id];recordPermissionChange(s,org,'replace-direct',before,{projectId:p.id,userId:id,permission:effectivePermission(org,p,id)});}
 export function removeGroupMemberships(s,org,id){for(const g of [...groupsFor(org),...(org.recycledPermissionGroups||[])].filter(g=>g.memberIds.includes(id))){const before=structuredClone(g);g.memberIds=g.memberIds.filter(x=>x!==id);if(g.memberProjectRoles)delete g.memberProjectRoles[id];g.updatedAt=s.now;recordPermissionChange(s,org,'member-left-group',before,g);}}
-export function detachProjectGroups(s,org,pid){for(const g of [...groupsFor(org),...(org.recycledPermissionGroups||[])].filter(g=>g.projects[pid])){const before=structuredClone(g);delete g.projects[pid];for(const roles of Object.values(g.memberProjectRoles||{}))delete roles[pid];g.updatedAt=s.now;recordPermissionChange(s,org,'project-transferred',before,g);}}
+export function detachProjectGroups(s,org,pid,event='project-transferred'){for(const g of [...groupsFor(org),...(org.recycledPermissionGroups||[])].filter(g=>g.projects[pid])){const before=structuredClone(g);delete g.projects[pid];for(const roles of Object.values(g.memberProjectRoles||{}))delete roles[pid];g.updatedAt=s.now;recordPermissionChange(s,org,event,before,g);}}
 
 export function restoredGroupDraft(org,id){
  const group=org.recycledPermissionGroups?.find(g=>g.id===id);
- if(!group)throw Error('回收站中没有此权限组');
+ if(!group)throw Error('归档中没有此权限组');
  const value=structuredClone(group);
  value.memberIds=value.memberIds.filter(uid=>activeMember(org,uid));
  value.projects=Object.fromEntries(Object.entries(value.projects).filter(([pid])=>[...org.projects,...(org.recycle||[])].some(p=>p.id===pid)));

@@ -27,3 +27,5 @@
 - [src/styles/lucide-theme.css:31](../../../src/styles/lucide-theme.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+2026-11-27 用户修订：项目「删除」改为「归档」，原回收站命名为「归档」。有效 Owner、管理员、贡献者可见并恢复项目，查看者及冻结成员不可见或恢复；永久删除仅 Owner／管理员可执行，删除后不再保留。归档仍占存储，永久删除释放容量。权限组恢复沿用管理员权限。
