@@ -264,3 +264,64 @@ html[data-demo="4"] body .profile-sidebar .profile-org-link[data-d4-button] {
  height:auto;min-height:58px;padding:10px 8px;align-items:center;
 }
 html[data-demo="4"] body .profile-sidebar .profile-org-identity small {margin-top:0;}
+
+html[data-demo="4"] .pg-batch-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);}
+html[data-demo="4"] body .pg-batch-toolbar button {padding-inline:0;}
+html[data-demo="4"] .pg-candidate-selected {background:var(--brand-soft);}
+html[data-demo="4"] .pg-editor-footer {position:sticky;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding:14px 0;border-top:1px solid var(--border);background:var(--surface);font-size:12px;}
+html[data-demo="4"] .pg-editor-footer>.row {flex-shrink:0;}
+html[data-demo="4"] .pg-intro #pg-save-error[hidden] {display:none;}
+@media(max-width:620px){html[data-demo="4"] .pg-editor-footer {flex-wrap:wrap;}html[data-demo="4"] .pg-editor-footer>.row {margin-left:auto;}}
+html[data-demo="4"] .page-permissionGroup .pg-config-search {position:relative;display:block;height:32px;}
+html[data-demo="4"] .page-permissionGroup .pg-config-search>svg {position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;}
+html[data-demo="4"] .page-permissionGroup .pg-config-search>input {width:100%;height:32px;padding-left:32px;padding-right:36px;}
+html[data-demo="4"] body .page-permissionGroup .pg-config-search>button {position:absolute;right:3px;top:3px;width:26px;height:26px;min-height:26px;padding:5px;}
+/* Permission group editor: independent member and project pickers. */
+html[data-demo="4"] .organization-layout>.settings-body:has(.pg-dual-workspace) {width:calc(100% - 64px);max-width:1440px;min-width:0;}
+html[data-demo="4"] .page-permissionGroup .pg-dual-workspace {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;}
+html[data-demo="4"] .page-permissionGroup .pg-picker {padding:20px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);}
+html[data-demo="4"] .pg-picker>header p {margin-top:4px;font-size:12px;}
+html[data-demo="4"] .page-permissionGroup .pg-picker .pg-configured {min-height:90px;padding:12px;}
+html[data-demo="4"] .page-permissionGroup .pg-picker .pg-candidate-list {max-height:440px;}
+html[data-demo="4"] .pg-picker th:first-child .checkrow {font-weight:500;}
+html[data-demo="4"] .pg-picker td:last-child {width:110px;}
+html[data-demo="4"] .pg-picker td select {width:100%;min-width:76px;}
+@media(max-width:1100px){html[data-demo="4"] .page-permissionGroup .pg-dual-workspace {grid-template-columns:minmax(0,1fr);}html[data-demo="4"] .organization-layout>.settings-body:has(.pg-dual-workspace) {width:calc(100% - 40px);}}
+html[data-demo="4"] .organization-layout>.settings-body:has(.pg-form-layout) {width:calc(100% - 64px);max-width:1080px;min-width:0;}
+html[data-demo="4"] .pg-form-layout {display:flex;flex-direction:column;gap:28px;}
+html[data-demo="4"] .pg-main-section {min-width:0;}
+html[data-demo="4"] .pg-section-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;}
+html[data-demo="4"] .pg-section-heading h3 {font-size:14px;font-weight:600;}
+html[data-demo="4"] .pg-section-heading h3 span {margin-left:6px;color:var(--muted);font-weight:400;}
+html[data-demo="4"] .pg-section-heading p {font-size:12px;margin-top:4px;}
+html[data-demo="4"] .pg-form-empty {padding:28px 20px;border:1px dashed var(--border);border-radius:var(--radius-card);font-size:13px;}
+html[data-demo="4"] .pg-form-empty p {margin-top:4px;font-size:12px;}
+html[data-demo="4"] .page-permissionGroup .pg-main-table table {width:100%;min-width:0;}
+html[data-demo="4"] .pg-main-table td {padding-block:12px;}
+html[data-demo="4"] .pg-main-table td:first-child {width:50%;}
+html[data-demo="4"] .pg-main-table td strong {font-weight:500;}
+html[data-demo="4"] .pg-main-table .avatar {flex-shrink:0;width:32px;height:32px;overflow:hidden;}
+html[data-demo="4"] .pg-main-table .avatar img {width:100%;height:100%;object-fit:cover;}
+html[data-demo="4"] .pg-main-table td:last-child {width:140px;}
+html[data-demo="4"] .pg-main-table select {min-width:90px;}
+html[data-demo="4"] body .pg-main-table .pg-row-actions button {padding-inline:0;}
+html[data-demo="4"] .pg-custom-role {color:var(--brand-text);}
+html[data-demo="4"] .pg-form-layout .pg-editor-footer {margin:0;}
+html[data-demo="4"] #modal.pg-picker-drawer {width:560px;max-width:100vw;}
+html[data-demo="4"] .pg-picker-drawer .modalbody {display:flex;flex-direction:column;gap:16px;}
+html[data-demo="4"] .pg-picker-intro {font-size:13px;}
+html[data-demo="4"] .pg-picker-intro>span {display:block;margin-top:10px;color:var(--muted);font-size:12px;}
+html[data-demo="4"] .pg-picker-results {overflow:auto;max-height:calc(100dvh - 280px);}
+html[data-demo="4"] .pg-picker-results table {min-width:0;width:100%;}
+html[data-demo="4"] .pg-picker-results th {position:sticky;top:0;background:var(--surface);z-index:1;}
+html[data-demo="4"] .pg-picker-results td {white-space:normal;overflow-wrap:anywhere;}
+html[data-demo="4"] .pg-picker-results td:last-child {width:106px;}
+html[data-demo="4"] .pg-picker-results small {display:block;}
+html[data-demo="4"] .pg-drawer-search {display:block;position:relative;width:100%;max-width:none;}
+html[data-demo="4"] .pg-drawer-search>svg {position:absolute;left:10px;top:50%;transform:translateY(-50%);}
+html[data-demo="4"] .pg-drawer-search input {width:100%;padding-left:32px;}
+html[data-demo="4"] .pg-personal-help {font-size:12px;}
+@media(max-width:700px){html[data-demo="4"] .organization-layout>.settings-body:has(.pg-form-layout) {width:calc(100% - 32px);}html[data-demo="4"] .pg-section-heading {align-items:flex-start;}html[data-demo="4"] .pg-main-table {overflow:auto;}html[data-demo="4"] .page-permissionGroup .pg-main-table table {min-width:500px;}}
+html[data-demo="4"] #modal.pg-picker-drawer[open] {display:flex;flex-direction:column;}
+html[data-demo="4"] #modal.pg-picker-drawer>.modalbody {flex:1;min-height:0;overflow:auto;}
+html[data-demo="4"] #modal.pg-picker-drawer>.modalfoot {flex-shrink:0;margin-top:auto;}
