@@ -35,6 +35,7 @@
 - [index.html](../../../index.html)
 - [package.json](../../../package.json)
 - [src/App.jsx](../../../src/App.jsx)
+- [src/api-key-binding.js](../../../src/api-key-binding.js)
 - [src/auth-motion.js](../../../src/auth-motion.js)
 - [src/auth-particles.js](../../../src/auth-particles.js)
 - [src/billing-adapter.js](../../../src/billing-adapter.js)
@@ -59,5 +60,6 @@
 - [src/storage-trend.js](../../../src/storage-trend.js)
 - [src/tab-motion.js](../../../src/tab-motion.js)
 - [src/usage-ui.js](../../../src/usage-ui.js)
+- [src/user-hover-card.js](../../../src/user-hover-card.js)
 - [vite.config.js](../../../vite.config.js)
 <!-- generated:end -->

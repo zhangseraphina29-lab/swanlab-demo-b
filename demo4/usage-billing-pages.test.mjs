@@ -47,7 +47,7 @@ test('billing renders separately, rechecks owner access and new purchase grants 
 test('recycled projects stay in storage usage until permanent deletion and show occupied bytes',()=>{
  const s=model.seed(),org=model.currentOrg(s),project=org.projects[0],used=org.used;
  model.recycleProject(s,project.id);assert.equal(org.used,used);
- assert.match(usage(s),/1 个待清理项目 · 3.2 GB/);assert.match(usage(s),/回收站计入已用存储/);
+ assert.match(usage(s),/1 个待清理项目 · 3.2 GB/);assert.match(usage(s),/归档计入已用存储/);
  model.restoreProject(s,project.id);assert.equal(org.used,used);
  model.recycleProject(s,project.id);model.purgeProject(s,project.id);assert.equal(org.used,used-project.bytes);
 });

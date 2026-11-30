@@ -27,3 +27,5 @@
 - [src/styles/lucide-theme.css:3](../../../src/styles/lucide-theme.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+账户设置使用独立的单列 shell；组织侧栏展开模式的双列规则必须排除 `.account-shell`，避免账户内容区被挤压为零宽。来源：`src/styles/demo4-ui.css` 与 `src/styles/supabase.css`。
