@@ -34,3 +34,10 @@
 - [src/styles/linear.css:173](../../../src/styles/linear.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+
+## 2026-12-01 · Figma 同步
+
+共享顶栏高 53px、内边距 12px 16px。Logo 20px，组织字母头像 22px、FREE/TEAM 10px，面包屑 14px。全局搜索 155×28px、12px 字；资源按钮和账号头像 28px。组织切换与账号菜单继续使用现有 popover、焦点和操作逻辑。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。

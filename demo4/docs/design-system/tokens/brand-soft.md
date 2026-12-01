@@ -29,6 +29,8 @@
   - 值：`var(--magenta-900)`
 - [src/styles/lucide-theme.css:62](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"][data-theme="dark"][data-palette="magenta"]`
   - 值：`color-mix(in oklch,var(--magenta-900) 40%,var(--bg-canvas))`
+- [src/styles/figma-system.css:6](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#f6f5fc`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

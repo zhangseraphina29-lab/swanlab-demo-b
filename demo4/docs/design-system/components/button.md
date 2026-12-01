@@ -44,3 +44,16 @@
 - [src/styles/lucide-theme.css:53](../../../src/styles/lucide-theme.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+
+## 2026-12-01 · Figma 同步
+
+共用标准按钮采用 14px/20px、32px 高、6px 12px 内边距与 4px 圆角；紧凑工具栏另用 12px、29–30px 高。主按钮引用 action-primary #6050D0／action-text #FFFFFF。头像和图标按钮依各自规格，不能继承标准按钮的内边距。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。
+
+## 2026-12-01 · PR #3 交互对齐
+
+纯文字入口 hover 只将文字变浅至 text-secondary，不填底色、阴影或下划线；危险操作保留危险色。普通按钮和图标按钮 hover 使用 #F7F7F9。当前 Figma 主按钮默认 #6050D0，hover 按 PR 调整为 #493AB0，保留白字。覆盖上文历史红色和下划线规则。
+
+来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。

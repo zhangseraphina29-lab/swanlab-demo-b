@@ -19,6 +19,8 @@
   - 值：`#989a99`
 - [src/styles/lucide-theme.css:3](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
   - 值：`var(--text-secondary)`
+- [src/styles/figma-system.css:251](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
+  - 值：`var(--text-disabled)`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

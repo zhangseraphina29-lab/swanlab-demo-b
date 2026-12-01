@@ -1,9 +1,9 @@
 const plans = [
- {id:'free',name:'Free',label:'公有云免费版',intro:'开始记录实验',month:0,year:0,button:'免费开始',capacity:'资源额度待定',includes:'协作权限：',groups:[['组织协作',['公开、组织成员可见项目','基础组织角色','不提供新增指定成员项目和权限组']]]},
- {id:'team',name:'Team',label:'公有云付费版',intro:'按组织订阅，统一管理项目协作',month:499,year:4990,button:'了解 Team',capacity:'资源额度以当前组织配置为准',includes:'权限组与项目授权：',groups:[['协作权限',['指定成员项目','权限组按项目配置现有角色','多来源有效权限与撤销预览']]]},
- {id:'enterprise',name:'Enterprise',label:'私有化部署',intro:'按部署和合同确定交付范围',button:'联系销售',capacity:'许可、资源和服务按合同确定',includes:'付费协作能力：',groups:[['组织权限',['权限组与指定成员项目按合同授权和交付']]]}
+ {id:'free',name:'Free',label:'公有云免费版',intro:'开始记录实验',month:0,year:0,button:'免费开始',capacity:'资源额度待定',includes:'协作权限：',groups:[['组织协作',['公开、组织成员可见项目','基础组织角色','不提供新增指定成员项目和自定义角色']]]},
+ {id:'team',name:'Team',label:'公有云付费版',intro:'按组织订阅，统一管理项目协作',month:499,year:4990,button:'了解 Team',capacity:'资源额度以当前组织配置为准',includes:'自定义角色与项目授权：',groups:[['协作权限',['指定成员项目','自定义角色按项目配置现有角色','多来源有效权限与撤销预览']]]},
+ {id:'enterprise',name:'Enterprise',label:'私有化部署',intro:'按部署和合同确定交付范围',button:'联系销售',capacity:'许可、资源和服务按合同确定',includes:'付费协作能力：',groups:[['组织权限',['自定义角色与指定成员项目按合同授权和交付']]]}
 ];
-const notes=['套餐权益以当前组织为单位，其他组织付费不会解锁当前组织。','资源包不解锁指定成员项目与权限组。','已有授权不因到期或降级直接清空；保留期限及修改限制待定。','本期不支持自定义项目角色或权限动作勾选。'];
+const notes=['套餐权益以当前组织为单位，其他组织付费不会解锁当前组织。','资源包不解锁指定成员项目与自定义角色。','已有授权不因到期或降级直接清空；保留期限及修改限制待定。','本期不支持自定义项目角色或权限动作勾选。'];
 export function createPricingUI({modal,esc,org,toast}) {
  let annual=false;
  const price=p=>p.id==='enterprise'?'按合同报价':`<span class="pricing-currency">¥</span>${p[annual?'year':'month'].toLocaleString('en-US')}<small>/ 组织 / ${annual?'年':'月'}</small>`;

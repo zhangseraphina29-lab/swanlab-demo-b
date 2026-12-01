@@ -35,4 +35,5 @@
 - [src/styles/foundations.css:56](../../../src/styles/foundations.css)：`background: var(--control-hover)`
 - [src/styles/foundations.css:130](../../../src/styles/foundations.css)：`background: var(--control-hover)`
 - [src/styles/linear.css:29](../../../src/styles/linear.css)：`background: var(--control-hover)`
+- [src/styles/organization-overview.css:371](../../../src/styles/organization-overview.css)：`background: var(--control-hover)`
 <!-- generated:end -->

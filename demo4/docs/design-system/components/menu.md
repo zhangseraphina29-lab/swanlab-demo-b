@@ -30,3 +30,16 @@
 - [src/styles/demo4-ui.css:645](../../../src/styles/demo4-ui.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+
+## 2026-12-01 · Figma 同步
+
+共用菜单白底、0.5px border-subtle、4px 圆角、8px 内边距及轻紫灰阴影；项目操作项 12px、32px 高。账号菜单 259px；组织切换 262px。已选排序项显示右侧勾号，支持键盘选择、Escape 和轻关闭。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。
+
+## 2026-12-01 · PR #3 交互对齐
+
+菜单项 hover 使用 #F7F7F9，不增加可见边框或阴影；危险操作保留红字。保持现有菜单大小、间距、位置及焦点提示。
+
+来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。

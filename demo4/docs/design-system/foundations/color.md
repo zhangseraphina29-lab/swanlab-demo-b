@@ -49,3 +49,10 @@
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
 
 完整色值变化见 [Fireworks 颜色替换记录](../reference/fireworks-migration.md)。
+
+
+## 2026-12-01 · Figma 同步
+
+浅色界面采用 Figma 的紫灰系统：画布 #FCFCFD、表面 #FFFFFF、弱填充 #F6F6F9、边框 #E3E9F2、主文字 #393650、次文字 #61688D、弱文字 #9593A4、主操作 #6050D0、强调边框 #C5BFF0。最新设计优先于本页历史 Fireworks 浅色值；既有深色映射保留，稿件未提供深色方案。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。

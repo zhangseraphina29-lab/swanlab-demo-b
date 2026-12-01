@@ -34,3 +34,10 @@
 - 四角分开指定的圆角按原位置映射，保持抽屉、Tab、页头页脚已有的直角边界。
 
 代码：[基础变量](../../../src/styles/foundations.css)、[控件](../../../src/styles/supabase.css)、[界面覆盖](../../../src/styles/demo4-ui.css)、[组织概览](../../../src/styles/organization-overview.css)、[弹窗套餐](../../../src/styles/pricing.css)。
+
+
+## 2026-12-01 · Figma 同步
+
+Figma 使用小圆角：按钮、输入、卡片、菜单与创建表单 4px；范围徽标、组织字母头像、项目列表边界 2px；组织统计条稿件 3px，现实现 2px；头像保留圆形。取代历史较大圆角映射。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。

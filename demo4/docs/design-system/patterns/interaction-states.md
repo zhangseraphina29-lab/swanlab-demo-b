@@ -34,3 +34,9 @@
 - [src/styles/demo4-ui.css:518](../../../src/styles/demo4-ui.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+## 2026-12-01 · PR #3 交互对齐
+
+普通控件 hover 与持续选中背景采用 PR 最终值 #F7F7F9；文字、主按钮、搜索与卡片分别使用独立规则。深色模式沿用语义 bg-muted，禁用控件不触发 hover，键盘焦点不移除。仅适配交互，不修改页面布局和内容。
+
+来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。

@@ -10,13 +10,13 @@ const usage=s=>renderUsagePage({...helpers,state:s,model});
 test('usage does not disclose billing and preserves missing measurement rather than showing zero',()=>{
  const s=model.seed();s.user='u1';const org=model.currentOrg(s);org.used=null;org.capacity=null;
  const html=usage(s);
- assert.match(html,/用量暂不可用/);assert.match(html,/最近更新 —/);assert.match(html,/请联系组织 Owner/);
+ assert.match(html,/用量暂不可用/);assert.match(html,/最近更新 —/);assert(!html.includes('购买'));assert(!html.includes('前往账单'));
  for(const secret of ['user0@example.com','账单接收邮箱','Visa','CNY','data-action="storagePurchase"'])assert(!html.includes(secret));
  org.used=0;org.capacity=10e9;assert.match(usage(s),/已用存储<\/small><strong>0 GB/);
 });
 test('usage storage routes preserve project identity and demo trend is explicit',()=>{
  const s=model.seed(),org=model.currentOrg(s);const before=structuredClone(org),html=usage(s);
- assert.match(html,/data-action="storagePurchase"/);assert.match(html,/data-id="freep0"/);
+ assert(!html.includes('data-action="storagePurchase"'));assert(!html.includes('资源包状态'));assert.match(html,/data-id="freep0"/);
  assert.match(html,/模拟数据 · 最近 7 天/);assert.match(html,/不代表真实计量/);
  assert(!html.includes('billing-org-context'));
  const series=storageTrendSeries(org,s.now);
