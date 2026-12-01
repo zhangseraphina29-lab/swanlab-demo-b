@@ -33,3 +33,14 @@
 - [src/styles/pricing.css:8](../../../src/styles/pricing.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+
+## 2026-12-01 · Figma 同步
+
+Figma 中文使用 PingFang SC，英文字体跟随同一字体栈。项目页标题 22px/600，组织名 24px/600，最近更新及协作标题 20px/500，创建标题 18px/600；表单与项目正文 14px，工具栏和菜单 12px，范围徽标 10px，统计数字 42px。不同层级分别设置，不能全局统一字号。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。
+
+## 2026-12-01 · 短文案
+
+用户要求：短文案不显示结尾句号。按钮、标签、单句短提示和轻提示去除末尾中文句号，连续多句说明保留必要标点。实现兼容层只处理不超过 60 字且仅含一个末尾中文句号的显示文本；输入内容、代码与长说明不做处理。

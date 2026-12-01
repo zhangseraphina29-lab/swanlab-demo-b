@@ -27,6 +27,8 @@
   - 值：`color-mix(in oklch,var(--magenta-500) 35%,transparent)`
 - [src/styles/lucide-theme.css:40](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"][data-palette="magenta"][data-theme="dark"]`
   - 值：`color-mix(in oklch,var(--magenta-300) 40%,transparent)`
+- [src/styles/figma-system.css:7](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#6050d0`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 
@@ -37,4 +39,5 @@
 - [src/styles/lucide-theme.css:8](../../../src/styles/lucide-theme.css)：`--sb-color-proposed-focus-strong: var(--focus-ring)`
 - [src/styles/lucide-theme.css:8](../../../src/styles/lucide-theme.css)：`--sb-color-raw-focus: var(--focus-ring)`
 - [src/styles/lucide-theme.css:14](../../../src/styles/lucide-theme.css)：`outline: 2px solid var(--focus-ring)`
+- [src/styles/figma-system.css:251](../../../src/styles/figma-system.css)：`--d4-ring: var(--focus-ring)`
 <!-- generated:end -->

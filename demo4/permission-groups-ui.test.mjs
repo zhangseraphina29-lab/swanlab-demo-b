@@ -22,15 +22,15 @@ function add(f,panel,ids){f.ui.action('pg-picker-open',{panel});for(const id of 
 test('name errors persist, then corrected form previews and saves',()=>run(f=>{
  f.elements['#pg-form'].onsubmit({preventDefault(){}});assert.match(f.elements['#pg-name-error'].textContent,/名称必填/);assert(f.elements['#pg-name'].focused);
  f.elements['#pg-name'].value='有效组';f.elements['#pg-name'].oninput({target:f.elements['#pg-name']});f.elements['#pg-form'].onsubmit({preventDefault(){}});
- assert.equal(f.dialogs.at(-1).title,'确认权限组变更');f.elements['[data-action="pg-commit"]'].onclick();assert(f.o.permissionGroups.some(g=>g.name==='有效组'));
+ assert.equal(f.dialogs.at(-1).title,'确认自定义角色变更');f.elements['[data-action="pg-commit"]'].onclick();assert(f.o.permissionGroups.some(g=>g.name==='有效组'));
 }));
 
 test('picker stages selection, cancellation leaves main form untouched and confirm applies it',()=>run(f=>{
  assert(!f.ui.page(true).includes('data-pg-pick='));
  f.ui.action('pg-picker-open',{panel:'members'});let box=f.dialogs.at(-1).picks[0];box.checked=true;box.onchange();
- assert.match(f.ui.page(true),/尚未选择成员/);
+ assert.match(f.ui.page(true),/＋ 添加成员/);
  f.ui.action('pg-picker-open',{panel:'members'});assert(!f.dialogs.at(-1).picks[0].checked);
- add(f,'members',['u2']);assert(f.ui.page(true).includes('张楠'));assert.match(f.ui.page(true),/继承组角色/);
+ add(f,'members',['u2']);assert(f.ui.page(true).includes('张楠'));f.ui.action('pg-inspect',{id:'u2'});assert.match(f.ui.page(true),/继承组权限/);
 }));
 
 test('drawer search and header select all only add eligible results and preserve selections across searches',()=>run(f=>{
@@ -44,8 +44,23 @@ test('drawer search and header select all only add eligible results and preserve
 
 test('individual roles apply only on confirmation and persist through group save',()=>run(f=>{
  add(f,'members',['u2']);add(f,'projects',[f.o.projects[0].id]);
- f.ui.action('pg-personal-roles',{id:'u2'});let select=f.dialogs.at(-1).personal[0];select.value='贡献';select.onchange();assert(!f.ui.page(true).includes('单独设置 · 1'));
- f.dialogs.at(-1).dialog.querySelector('[data-action="pg-personal-confirm"]').onclick();assert(f.ui.page(true).includes('单独设置 · 1'));
- f.elements['#pg-name'].value='个人权限组';f.elements['#pg-form'].onsubmit({preventDefault(){}});f.elements['[data-action="pg-commit"]'].onclick();
- const group=f.o.permissionGroups.find(g=>g.name==='个人权限组');assert.equal(group.memberProjectRoles.u2[f.o.projects[0].id],'贡献');assert.equal(group.projects[f.o.projects[0].id],'查看');
+ f.ui.action('pg-personal-roles',{id:'u2'});let select=f.dialogs.at(-1).personal[0];select.value='贡献';select.onchange();assert(!f.ui.page(true).includes('class="badge">单独设置'));
+ f.dialogs.at(-1).dialog.querySelector('[data-action="pg-personal-confirm"]').onclick();assert(f.ui.page(true).includes('class="badge">单独设置'));
+ f.elements['#pg-name'].value='个人自定义角色';f.elements['#pg-form'].onsubmit({preventDefault(){}});f.elements['[data-action="pg-commit"]'].onclick();
+ const group=f.o.permissionGroups.find(g=>g.name==='个人自定义角色');assert.equal(group.memberProjectRoles.u2[f.o.projects[0].id],'贡献');assert.equal(group.projects[f.o.projects[0].id],'查看');
+}));
+
+test('project custom roles are private-only and show six avatars plus the complete member roster',()=>run(f=>{
+ assert.equal(f.ui.groupFields(f.o.projects[0]),'');
+ f.o.deploymentMode='private';
+ f.o.permissionGroups=[{id:'role-nine',name:'研究角色',memberIds:f.o.members.map(m=>m.id),projects:{[f.o.projects[0].id]:'贡献'}}];
+ const html=f.ui.groupFields(f.o.projects[0]);
+ assert.match(html,/<h3>自定义角色<\/h3>/);
+ assert.equal((html.match(/<span class="avatar">/g)||[]).length,6);
+ assert.match(html,/project-role-overflow/);
+ assert.match(html,/全部成员 · 9/);
+ for(const member of f.o.members)assert(html.includes(member.name));
+ assert.match(html,/name="grole-role-nine"/);
+ assert.match(html,/<option selected>贡献<\/option>/);
+ assert(!html.includes('付费'));
 }));

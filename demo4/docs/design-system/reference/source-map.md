@@ -21,7 +21,8 @@
 12. [src/styles/pricing.css](../../../src/styles/pricing.css)
 13. [src/styles/organization-overview.css](../../../src/styles/organization-overview.css)
 14. [src/styles/fireworks-theme.css](../../../src/styles/fireworks-theme.css)
-15. [src/styles/index.css](../../../src/styles/index.css)
+15. [src/styles/figma-system.css](../../../src/styles/figma-system.css)
+16. [src/styles/index.css](../../../src/styles/index.css)
 
 ## 实现文件
 
@@ -40,6 +41,7 @@
 - [src/auth-particles.js](../../../src/auth-particles.js)
 - [src/billing-adapter.js](../../../src/billing-adapter.js)
 - [src/billing-ui.js](../../../src/billing-ui.js)
+- [src/bulk-management.js](../../../src/bulk-management.js)
 - [src/components/DashboardLayout.jsx](../../../src/components/DashboardLayout.jsx)
 - [src/components/OrganizationOverviewStats.jsx](../../../src/components/OrganizationOverviewStats.jsx)
 - [src/controller.js](../../../src/controller.js)

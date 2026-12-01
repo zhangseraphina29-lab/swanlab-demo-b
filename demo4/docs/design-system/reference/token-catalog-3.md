@@ -5,6 +5,15 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--sb-color-proposed-warning`](../tokens/sb-color-proposed-warning.md) | 2 |
+| [`--sb-color-raw-border`](../tokens/sb-color-raw-border.md) | 2 |
+| [`--sb-color-raw-canvas`](../tokens/sb-color-raw-canvas.md) | 2 |
+| [`--sb-color-raw-control-border`](../tokens/sb-color-raw-control-border.md) | 2 |
+| [`--sb-color-raw-focus`](../tokens/sb-color-raw-focus.md) | 2 |
+| [`--sb-color-raw-green`](../tokens/sb-color-raw-green.md) | 3 |
+| [`--sb-color-raw-ink`](../tokens/sb-color-raw-ink.md) | 2 |
+| [`--sb-color-raw-input`](../tokens/sb-color-raw-input.md) | 2 |
+| [`--sb-color-raw-muted`](../tokens/sb-color-raw-muted.md) | 2 |
 | [`--sb-color-raw-on-green`](../tokens/sb-color-raw-on-green.md) | 2 |
 | [`--sb-color-raw-secondary`](../tokens/sb-color-raw-secondary.md) | 2 |
 | [`--sb-color-raw-selected`](../tokens/sb-color-raw-selected.md) | 2 |
@@ -14,14 +23,17 @@
 | [`--sb-color-surface-panel`](../tokens/sb-color-surface-panel.md) | 1 |
 | [`--sb-color-text-muted`](../tokens/sb-color-text-muted.md) | 1 |
 | [`--sb-color-text-primary`](../tokens/sb-color-text-primary.md) | 1 |
-| [`--sb-font-body`](../tokens/sb-font-body.md) | 1 |
-| [`--sb-font-heading`](../tokens/sb-font-heading.md) | 1 |
+| [`--sb-font-body`](../tokens/sb-font-body.md) | 2 |
+| [`--sb-font-heading`](../tokens/sb-font-heading.md) | 2 |
 | [`--sb-font-mono`](../tokens/sb-font-mono.md) | 1 |
+| [`--sb-foreground`](../tokens/sb-foreground.md) | 1 |
 | [`--sb-layout-rail`](../tokens/sb-layout-rail.md) | 1 |
 | [`--sb-layout-sidebar`](../tokens/sb-layout-sidebar.md) | 1 |
 | [`--sb-motion-control`](../tokens/sb-motion-control.md) | 1 |
 | [`--sb-motion-ease`](../tokens/sb-motion-ease.md) | 1 |
 | [`--sb-motion-quick`](../tokens/sb-motion-quick.md) | 1 |
+| [`--sb-muted`](../tokens/sb-muted.md) | 1 |
+| [`--sb-muted-foreground`](../tokens/sb-muted-foreground.md) | 1 |
 | [`--sb-radius-control`](../tokens/sb-radius-control.md) | 1 |
 | [`--sb-radius-dialog`](../tokens/sb-radius-dialog.md) | 1 |
 | [`--sb-radius-input-small`](../tokens/sb-radius-input-small.md) | 1 |
@@ -53,16 +65,4 @@
 | [`--sb-type-size-22`](../tokens/sb-type-size-22.md) | 1 |
 | [`--sb-type-size-28`](../tokens/sb-type-size-28.md) | 1 |
 | [`--sb-type-weight-450`](../tokens/sb-type-weight-450.md) | 1 |
-| [`--sb-type-weight-500`](../tokens/sb-type-weight-500.md) | 1 |
-| [`--sb-type-weight-600`](../tokens/sb-type-weight-600.md) | 1 |
-| [`--selected`](../tokens/selected.md) | 5 |
-| [`--sidebar`](../tokens/sidebar.md) | 5 |
-| [`--sidebar-width`](../tokens/sidebar-width.md) | 5 |
-| [`--soft`](../tokens/soft.md) | 9 |
-| [`--success-100`](../tokens/success-100.md) | 2 |
-| [`--success-200`](../tokens/success-200.md) | 2 |
-| [`--success-300`](../tokens/success-300.md) | 2 |
-| [`--success-400`](../tokens/success-400.md) | 2 |
-| [`--success-50`](../tokens/success-50.md) | 2 |
-| [`--success-500`](../tokens/success-500.md) | 2 |
 <!-- generated:end -->

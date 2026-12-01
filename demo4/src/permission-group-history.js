@@ -1,6 +1,6 @@
 const types={
- 'create-group':'新建权限组','update-group':'修改权限组','delete-group':'删除权限组',
- 'restore-group':'恢复权限组','member-left-group':'移除成员关联','project-transferred':'移除项目关联'
+ 'create-group':'新建自定义角色','update-group':'修改自定义角色','delete-group':'删除自定义角色',
+ 'restore-group':'恢复自定义角色','member-left-group':'移除成员关联','project-transferred':'移除项目关联'
 };
 export function groupChangeDetails(org,entry){
  const before=entry.type==='restore-group'?null:entry.before,after=entry.after;
@@ -30,7 +30,7 @@ export function groupChangeDetails(org,entry){
 }
 export function permissionGroupHistory(org,id){
  return (org.permissionChanges||[]).filter(e=>types[e.type]&&(!id||(e.after?.id||e.before?.id)===id)).toReversed().map(e=>({
-  ...e,title:types[e.type],groupName:e.after?.name||e.before?.name||'权限组',
+  ...e,title:types[e.type],groupName:e.after?.name||e.before?.name||'自定义角色',
   actorName:e.actorName||org.members.find(m=>m.id===e.actor)?.name||e.actor,
   details:e.details||groupChangeDetails(org,e)
  }));

@@ -38,3 +38,9 @@
 - [src/styles/demo4-ui.css:310](../../../src/styles/demo4-ui.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+## 2026-12-01 · PR #3 交互对齐
+
+默认边框引用 border-subtle；hover 仅加深边框，保持现有容器底色。聚焦使用内贴 1px #594DB9 outline，不改变实体边框宽度和内容位置；内层 input 透明底、不重复聚焦描边。
+
+来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。

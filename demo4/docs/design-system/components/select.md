@@ -44,3 +44,9 @@
 用户于 2026-11-25 指定语言支持中文、英文、日语、俄语。实现记录：设置提供「简体中文 / English / 日本語 / Русский」，保存到账户语言偏好并回显。当前原型未实现全站翻译，选择语言仅保存偏好。
 
 用户于 2026-11-25 指定：输入框、下拉选择器等控件默认边框调浅。实现记录：两套紫色主题的 border-control 浅色从 neutral-600 调整为 neutral-400；深色从 neutral-500 调整为 neutral-700，使轮廓在对应背景下更柔和。通过 fireworks-theme.css 覆盖语义映射，保留原始色阶；聚焦 focus-ring、错误 danger-text 保持独立。
+
+## 2026-12-01 · PR #3 交互对齐
+
+选项 hover 和选中背景为 #F7F7F9；保留当前右侧勾号、键盘、Escape 和轻关闭交互。默认虚线／生效实线规则继续保留，不引入 PR 的固定菜单宽度。
+
+来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。

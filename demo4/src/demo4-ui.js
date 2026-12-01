@@ -2,7 +2,7 @@ import {iconNodes} from './icons.js';
 // Component decoration only. Routes, forms, permissions and handlers remain in the deployed baseline.
 document.documentElement.dataset.sidebarMode=localStorage.getItem('swanlab-demo4-sidebar-mode')||'hover';
 const protectedNav='.topbar,.onboarding-header,#org-menu,#account-menu';
-const special='.pricing-dialog,.sidebar,.settings-nav,.tabs,.segments,.single-select-menu,.scope-options,.project-card-actions,.admin-project-actions,#member-actions,.command-dialog';
+const special='.recent-update-list,.overview-stat-strip,.overview-collaboration,.pricing-dialog,.sidebar,.settings-nav,.tabs,.segments,.single-select-menu,.scope-options,.project-card-actions,.admin-project-actions,#member-actions,.command-dialog';
 function decorate(root=document){
  for(const el of root.querySelectorAll?.('.header-resources [title],#account-trigger')||[]){if(!el.dataset.d4Tooltip){el.dataset.d4Tooltip=el.getAttribute('title')||el.getAttribute('aria-label')||'';el.removeAttribute('title');}}
  for(const bottom of root.querySelectorAll?.('.sidebar .sidebottom')||[]){

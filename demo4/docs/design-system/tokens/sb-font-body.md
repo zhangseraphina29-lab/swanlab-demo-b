@@ -16,6 +16,8 @@
 - [design-reference/supabase/tokens.css:51](../../../design-reference/supabase/tokens.css) · 条件：`[data-design-system],
 [data-design-system][data-ds-mode="light"]`
   - 值：`Inter, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif`
+- [src/styles/figma-system.css:248](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
+  - 值：`"PingFang SC",-apple-system,BlinkMacSystemFont,"Noto Sans SC",sans-serif`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

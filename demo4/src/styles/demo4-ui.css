@@ -176,9 +176,9 @@ html[data-demo="4"] body .capacitymini .upgrade-entry {background:var(--d4-solid
 html[data-demo="4"] body .capacitymini .upgrade-entry:hover {background:var(--d4-solid-hover);color:#fff}
 html[data-demo="4"] body .capacitymini .upgrade-entry svg {color:currentColor}
 
-html[data-demo="4"] .org-overview {width:min(1100px,calc(100% - 32px))!important;margin-left:auto!important;margin-right:auto!important}
+
 html[data-demo="4"] .org-overview .overview-setting-link svg {width:16px;height:16px}
-@media(max-width:1200px){html[data-demo="4"] .org-overview{width:calc(100% - 32px)!important}}
+
 /* Tag manager drawer: panel-reveal motion, with a soft backdrop fade. */
 @keyframes d4-panel-reveal {from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
 @keyframes d4-panel-backdrop {from{opacity:0}to{opacity:1}}
@@ -378,7 +378,7 @@ html[data-demo="4"] body .capacitymini .upgrade-entry:hover {
   color: #fff !important;
 }
 html[data-demo="4"] body .capacitymini .upgrade-entry:hover { filter: brightness(1.1); }
-html[data-demo="4"] .projects-page-title { margin-bottom: 16px !important; }
+
 html[data-demo="4"] .organization-layout .settings-nav button.active { background: var(--d4-accent) !important; color: var(--d4-fg) !important; }
 html[data-demo="4"] .organization-layout .settings-nav button:hover:not(.active) { background: color-mix(in srgb, var(--d4-hover-tint, #f56565) 12%, transparent) !important; color: var(--d4-primary) !important; }
 html[data-demo="4"] .badge { min-height: 22px; line-height: 20px; padding: 1px 8px; }

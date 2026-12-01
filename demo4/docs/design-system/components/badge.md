@@ -34,3 +34,7 @@
 - [src/styles/lucide-theme.css:154](../../../src/styles/lucide-theme.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+## 2026-12-01 · 项目角色名称
+
+成员项目权限抽屉中的最终角色与权限来源标签使用「管理员／贡献者／查看者」身份名，替代「管理／贡献／查看」。仅映射展示文案，内部权限值不变。来源：用户页面批注。

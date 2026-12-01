@@ -23,6 +23,8 @@
   - 值：`var(--neutral-300)`
 - [src/styles/fireworks-neutral-tokens.css:95](../../../src/styles/fireworks-neutral-tokens.css) · 条件：`html[data-palette="neutral-purple"][data-theme="dark"]`
   - 值：`var(--neutral-700)`
+- [src/styles/figma-system.css:4](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#e3e9f2`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

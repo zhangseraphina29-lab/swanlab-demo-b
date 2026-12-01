@@ -30,4 +30,5 @@
 
 - [src/styles/lucide-theme.css:17](../../../src/styles/lucide-theme.css)：`color: var(--success-text)`
 - [src/styles/fireworks-theme.css:5](../../../src/styles/fireworks-theme.css)：`--green: var(--success-text)`
+- [src/styles/figma-system.css:273](../../../src/styles/figma-system.css)：`--activity-experiment: var(--success-text)`
 <!-- generated:end -->

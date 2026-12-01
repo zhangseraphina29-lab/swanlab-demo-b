@@ -1,19 +1,14 @@
 # SwanLab Design System
-
 面向当前 `prototype-demo4` 的 UI 规范。规则从已有项目文件摘录；没有明确依据的字段留空。
-
 目录中的每个名词都可点开独立 Markdown。“代码存在”和“规则已确定”分开记录；Token 自动提取值不等于已确认规范。
-
 ## 开始使用
-
 - [规则来源与取舍](reference/rule-sources.md)
 - [维护与同步](MAINTENANCE.md) · [变更记录](CHANGELOG.md) · [实现来源](reference/source-map.md) · [全部 Token](reference/token-catalog.md)
 - 开发前读取对应条目；样式改变后同步文档并运行 `npm run docs:sync` / `npm run docs:check`。
 - 当前仅主布局已拆为 React 组件，其余存在模板兼容层；目录名词不是可直接 import 的组件清单。
-
+最新基准：[Figma 页面、规范与组件复用](reference/figma-858.md)
 ## 基础与 Token
 - [产品风格 · Product Style](foundations/product-style.md)
-
 - [设计 Token · Design Token](foundations/design-token.md)
 - [颜色 · Color](foundations/color.md)
 - [主题 · Theme](foundations/theme.md)
@@ -72,7 +67,9 @@
 
 ## 交互与页面模式
 
-- [权限组 · Permission Group](patterns/permission-group.md)
+- [原型验证面板](patterns/verification-panel.md)
+
+- [自定义角色 · Custom Role](patterns/custom-role.md)
 
 - [组织概览 · Organization Overview](patterns/organization-overview.md)
 

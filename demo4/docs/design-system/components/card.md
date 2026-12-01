@@ -44,3 +44,16 @@
 ## 2026-11-27 用户修订
 
 个人主页「参与的组织」每行按内容自然撑高，组织名称和角色分两行显示，不继承普通按钮的固定高度。
+
+
+## 2026-12-01 · Figma 同步
+
+所有项目：三列 442×217px（1920px 稿件）、间距 24px、内边距 20px、4px 圆角、0.5px 弱边框；阴影 0 8px 12px rgba(122,120,154,.06) 与 0 1px 4px 同色。标题右侧范围徽标、右上更多；说明 14px/20px、距标题 26px；底部实验数量及更新时间/头像。原卡片标签区与置顶按钮从此布局移除。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。
+
+## 2026-12-01 · PR #3 交互对齐
+
+项目卡片 hover 保留当前底色，以 border-accent 边框反馈；保持当前无位移行为，不引入旧版上浮、标签位置或头像尺寸调整。
+
+来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。
