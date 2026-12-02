@@ -24,4 +24,5 @@
 
 - [src/styles/fireworks-tokens.css:66](../../../src/styles/fireworks-tokens.css)：`--border-control: var(--neutral-600)`
 - [src/styles/fireworks-neutral-tokens.css:67](../../../src/styles/fireworks-neutral-tokens.css)：`--border-control: var(--neutral-600)`
+- [src/styles/figma-system.css:579](../../../src/styles/figma-system.css)：`border-color: var(--neutral-600)`
 <!-- generated:end -->

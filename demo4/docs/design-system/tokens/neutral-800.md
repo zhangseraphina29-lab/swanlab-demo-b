@@ -24,4 +24,5 @@
 
 - [src/styles/fireworks-tokens.css:92](../../../src/styles/fireworks-tokens.css)：`--bg-subtle: var(--neutral-800)`
 - [src/styles/fireworks-neutral-tokens.css:93](../../../src/styles/fireworks-neutral-tokens.css)：`--bg-subtle: var(--neutral-800)`
+- [src/styles/figma-system.css:574](../../../src/styles/figma-system.css)：`--action-hover: var(--neutral-800)`
 <!-- generated:end -->
