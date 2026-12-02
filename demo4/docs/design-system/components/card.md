@@ -57,3 +57,8 @@
 项目卡片 hover 保留当前底色，以 border-accent 边框反馈；保持当前无位移行为，不引入旧版上浮、标签位置或头像尺寸调整。
 
 来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。
+
+
+## 2026-12-02 · 最新用户批注
+
+项目卡片 hover 或键盘聚焦显示置顶钉子，已置顶时持续显示；点击置顶后移动至所有未置顶项目之前，取消后恢复当前排序。此规则覆盖历史“不移动”规则。
