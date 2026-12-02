@@ -557,3 +557,9 @@ html[data-demo="4"] body .admin-project-toolbar .filter-trigger {width:100%}
  html[data-demo="4"] body .org-overview .overview-main-column>:is(section,div),
  html[data-demo="4"] body .org-overview .overview-stat-strip {margin-top:0!important;margin-bottom:0!important}
 }
+
+@layer pr3-interactions {
+ html[data-demo="4"] body .organization-layout>.settings-nav {display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}
+ html[data-demo="4"] body .organization-layout>.settings-nav>h3 {flex-basis:auto!important;grid-column:auto;white-space:nowrap}
+ html[data-demo="4"] body .organization-layout>.settings-nav>button {width:100%!important;flex-shrink:0}
+}
