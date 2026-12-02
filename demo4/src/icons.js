@@ -1,5 +1,6 @@
 // QingIcon 2.0.8 · https://qingicon.com · locally bundled line SVGs
 export const iconNodes = {
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6.2 6.2A19 19 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5.8-1.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 3H5a2 2 0 0 0-2 2v11"/>',
@@ -45,7 +46,7 @@ export const iconNodes = {
   "arrowUpRight": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5h10v10m0-10L5 19\" data-role=\"stroke\"/></g>",
   "sidebar": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 4h6v16H4zm10 0h6v6h-6zm0 10h6v6h-6z\" data-role=\"stroke\"/></g>"
 };
-export const iconNames = { eye: "eye", eyeOff: "eye-off", copy: "copy",
+export const iconNames = { bell: "bell", eye: "eye", eyeOff: "eye-off", copy: "copy",
   "book": "book-open",
   "bolt": "lightning",
   "github": "code",

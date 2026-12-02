@@ -25,4 +25,5 @@
 - [src/styles/figma-system.css:114](../../../src/styles/figma-system.css)：`border: .5px solid var(--border-accent)`
 - [src/styles/figma-system.css:316](../../../src/styles/figma-system.css)：`border-color: var(--border-accent,#c5bff0)`
 - [src/styles/figma-system.css:368](../../../src/styles/figma-system.css)：`border-color: var(--border-accent)`
+- [src/styles/figma-system.css:615](../../../src/styles/figma-system.css)：`border-color: var(--border-accent)`
 <!-- generated:end -->
