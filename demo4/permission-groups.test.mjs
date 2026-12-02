@@ -97,3 +97,41 @@ test('history includes lifecycle and legacy entries, excludes other project audi
 });
 
 test('organization role floors apply to direct and group grants',()=>{const {s,o,p}=fixture();p.scope='MEMBERS';p.members.u2='查看';assert.equal(G.effectivePermission(o,p,'u2').role,'贡献');p.members.u1='查看';assert.equal(G.effectivePermission(o,p,'u1').role,'管理');assert.deepEqual(G.allowedProjectRoles(o.members.find(m=>m.id==='u1')),['管理']);assert.deepEqual(G.allowedProjectRoles(o.members.find(m=>m.id==='u2')),['贡献','管理']);const g=add(s,o,p,'查看',['u2']);assert.equal(G.effectivePermission(o,p,'u2').role,'贡献');assert.throws(()=>G.savePermissionGroup(s,o,{...g,memberProjectRoles:{u2:{[p.id]:'查看'}}},g.id),/不能低于/);});
+
+test('scope transitions preserve explicit personal and group grants and revoke only the organization baseline',()=>{
+ const {s,o,p}=fixture();s.deploymentMode='private';o.deploymentMode='private';p.scope='SPACE';p.members.u4='贡献';const g=add(s,o,p,'查看');
+ const direct=structuredClone(p.members),groupProjects=structuredClone(g.projects);
+ assert.equal(G.effectivePermission(o,p,'u5').role,'贡献');
+ const saved=M.saveProjectWithPermissions(s,p.id,{...p,scope:'MEMBERS'});
+ const next=M.currentOrg(s),nextGroup=G.groupsFor(next).find(x=>x.id===g.id);
+ assert.deepEqual(saved.members,direct);assert.deepEqual(nextGroup.projects,groupProjects);
+ assert.equal(G.effectivePermission(next,saved,'u5').role,'无权限');
+ assert.equal(G.effectivePermission(next,saved,'u3').role,'查看');
+ assert.equal(G.effectivePermission(next,saved,'u4').role,'贡献');
+ assert.equal(G.effectivePermission(next,saved,'u1').role,'管理');
+ for(const scope of ['PUBLIC_READONLY','SPACE']){const current=M.currentOrg(s).projects.find(x=>x.id===saved.id);const changed=M.saveProjectWithPermissions(s,current.id,{...current,scope});assert.deepEqual(changed.members,direct);assert.deepEqual(G.groupsFor(M.currentOrg(s)).find(x=>x.id===g.id).projects,groupProjects);}
+});
+
+test('group removal reports remaining organization, public, direct and other group permissions',()=>{
+ for(const source of ['organization','public','direct','group']){
+  const {s,o,p}=fixture();const g=add(s,o,p,'贡献');
+  if(source==='organization')p.scope='SPACE';
+  if(source==='public')p.scope='PUBLIC_READONLY';
+  if(source==='direct')p.members.u3='查看';
+  if(source==='group')G.savePermissionGroup(s,o,{name:'另一组',memberIds:['u3'],projects:{[p.id]:'查看'}});
+  const row=G.groupImpact(o,g.id,{...g,memberIds:[]}).find(r=>r.member===o.members.find(m=>m.id==='u3').name);
+  assert.equal(row.after,'查看');assert.ok(row.sources.some(x=>x.kind===source));
+  if(source==='public')assert.deepEqual(row.afterActions,['read']);
+ }
+});
+
+test('group configuration explains no additional permissions and applies organization role floors',()=>{
+ const {s,o,p}=fixture();p.scope='SPACE';
+ const group={id:'draft',name:'预览',memberIds:['u3','u4','u1'],projects:{[p.id]:'查看'}};
+ const before=JSON.stringify(o);let effects=G.groupGrantEffects(o,p,group);
+ assert.ok(effects.filter(row=>row.name!==o.members.find(m=>m.id==='u1').name).every(row=>row.unchanged));assert.equal(effects.find(r=>r.name===o.members.find(m=>m.id==='u4').name).after,'贡献');
+ group.projects[p.id]='贡献';effects=G.groupGrantEffects(o,p,group);
+ assert.equal(effects.find(r=>r.name===o.members.find(m=>m.id==='u3').name).unchanged,false);
+ assert.equal(effects.find(r=>r.name===o.members.find(m=>m.id==='u4').name).unchanged,true);
+ assert.equal(JSON.stringify(o),before);
+});

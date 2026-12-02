@@ -50,3 +50,7 @@
 选项 hover 和选中背景为 #F7F7F9；保留当前右侧勾号、键盘、Escape 和轻关闭交互。默认虚线／生效实线规则继续保留，不引入 PR 的固定菜单宽度。
 
 来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。
+
+## 2026-12-02 · 扁平选择器与箭头
+
+来源：用户批注。选择器移除默认与 hover 阴影，保留实体边框及聚焦提示，默认筛选虚线／生效实线不变。项目成员角色下拉的 Figma 箭头容器固定 14×14px，禁止被成员行拉伸，收起向下、展开向上。

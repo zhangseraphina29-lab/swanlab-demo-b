@@ -87,3 +87,119 @@ export const iconNames = { eye: "eye", eyeOff: "eye-off", copy: "copy",
   "arrowUpRight": "arrow-up-right",
   "sidebar": "layout-panel-left"
 };
+
+// Exported from Figma nodes 858:1420 and 858:240
+export const figmaIcons = {
+  "cards": {"file": "01dd9.svg", "width": 72.916875, "height": 72.916875},
+  "chevron": {
+    "file": "2ea81.svg",
+    "width": 35.4166,
+    "height": 64.5834
+  },
+  "search": {
+    "file": "21d18.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "globe": {
+    "file": "e3240.svg",
+    "width": 81.25,
+    "height": 81.25
+  },
+  "book": {
+    "file": "706d7.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "bolt": {
+    "file": "ae79d.svg",
+    "width": 81.25,
+    "height": 93.7506
+  },
+  "github": {
+    "file": "b53e3.svg",
+    "width": 89.5831,
+    "height": 81.2519
+  },
+  "grid": {
+    "file": "19df3.svg",
+    "width": 72.9167,
+    "height": 72.9167
+  },
+  "settings": {
+    "file": "0deca.svg",
+    "width": 72.9167,
+    "height": 77.0833
+  },
+  "trash": {
+    "file": "d4f89.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "sidebar": {
+    "file": "92c89.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "list": {
+    "file": "4a435.svg",
+    "width": 71.875,
+    "height": 66.6669
+  },
+  "plus": {
+    "file": "3a544.svg",
+    "width": 56.25,
+    "height": 56.25
+  },
+  "more": {
+    "file": "1c992.svg",
+    "width": 73.8093,
+    "height": 11.3095
+  },
+  "flask": {
+    "file": "3e2b1.svg",
+    "width": 79.6914,
+    "height": 77.0836
+  },
+  "check": {
+    "file": "4ca6b.svg",
+    "width": 64.5831,
+    "height": 43.75
+  },
+  "users": {
+    "file": "a4847.svg",
+    "width": 82.6367,
+    "height": 78.4722
+  },
+  "project": {
+    "file": "0a999.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "arrowUpRight": {
+    "file": "74730.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "edit": {
+    "file": "a33b7.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "arrow": {
+    "file": "54dc1.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "userPlus": {
+    "file": "eb438.svg",
+    "width": 100.0,
+    "height": 100.0
+  }
+};
+export function renderIcon(name) {
+ const asset=figmaIcons[name];
+ const classes=`lucide lucide-${iconNames[name]||iconNames.project}`;
+ if(asset)return `<span class="${classes} figma-icon" aria-hidden="true" style="--figma-icon-url:url(assets/figma-858/${asset.file});--figma-icon-size:${asset.width}% ${asset.height}%"></span>`;
+ return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconNodes[name]||iconNodes.project}</svg>`;
+}

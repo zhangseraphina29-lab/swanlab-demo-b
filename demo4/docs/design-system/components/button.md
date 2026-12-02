@@ -57,3 +57,12 @@
 纯文字入口 hover 只将文字变浅至 text-secondary，不填底色、阴影或下划线；危险操作保留危险色。普通按钮和图标按钮 hover 使用 #F7F7F9。当前 Figma 主按钮默认 #6050D0，hover 按 PR 调整为 #493AB0，保留白字。覆盖上文历史红色和下划线规则。
 
 来源：[PR #3](https://github.com/zhangseraphina29-lab/swanlab-demo-b/pull/3)，head `7d38c25`；当前用户要求保留布局及内容。实现：[figma-system.css](../../../src/styles/figma-system.css) 最后交互层。
+
+## 2026-12-02 · 超级管理员看板
+
+来源：用户批注。侧栏超级管理员看板入口 hover 前景色使用主题紫色（brand-text），图标随文字继承颜色；保留已有侧栏展开交互和点击占位反馈。
+
+
+## 2026-12-02 · 页面批注修订
+
+来源：用户本次浏览器批注。组织归属与解散区实心危险按钮 hover 保持白字，避免危险红字叠在红色背景上。

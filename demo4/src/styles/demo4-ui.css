@@ -28,7 +28,7 @@ html[data-demo="4"] body [data-d4-button=primary] {background:linear-gradient(#f
 html[data-demo="4"] body [data-d4-button=danger] {border:1px solid var(--d4-input);background:transparent;box-shadow:none;color:var(--d4-danger)}
 html[data-demo="4"] body [data-d4-button=text],html[data-demo="4"] body [data-d4-icon=true] {background:transparent;border-color:transparent;box-shadow:none;color:var(--d4-muted)}
 html[data-demo="4"] body [data-d4-icon=true] {width:26px;padding:5px;flex:0 0 26px}
-html[data-demo="4"] body [data-d4-button] svg {width:14px;height:14px;stroke-width:1.5}
+html[data-demo="4"] body [data-d4-button] :is(svg,.figma-icon) {width:14px;height:14px;stroke-width:1.5}
 html[data-demo="4"] body [data-d4-button]:disabled {opacity:.5;cursor:not-allowed;pointer-events:none}
 html[data-demo="4"] body [data-d4-button]:focus-visible {outline:2px solid var(--d4-ring);outline-offset:2px}
 @media(hover:hover) and (pointer:fine){
@@ -55,9 +55,9 @@ html[data-demo="4"] .projects-toolbar :is(.single-select-trigger,.filter-trigger
 html[data-demo="4"] .projects-toolbar .filter-trigger {background:transparent;border-color:var(--d4-input);font-weight:450}
 html[data-demo="4"] .projects-toolbar .segments button {width:26px;min-width:26px;flex-basis:26px;padding:5px;border:0;border-radius:var(--radius-control);box-shadow:none;background:transparent;color:var(--d4-tertiary)}
 html[data-demo="4"] .projects-toolbar .segments button.selected {background:var(--d4-accent);color:var(--d4-fg)}
-html[data-demo="4"] .projects-toolbar .segments svg {width:16px;height:16px}
+html[data-demo="4"] .projects-toolbar .segments :is(svg,.figma-icon) {width:16px;height:16px}
 html[data-demo="4"] .projects-toolbar>.search {position:relative;display:flex;align-items:center;border:1px solid var(--d4-input);border-radius:var(--radius-input);background:var(--d4-field);padding:0;box-shadow:none}
-html[data-demo="4"] .projects-toolbar .search>svg {position:absolute;top:50%;left:8px;transform:translateY(-50%);width:14px;height:14px;color:var(--d4-tertiary);pointer-events:none}
+html[data-demo="4"] .projects-toolbar .search>:is(svg,.figma-icon) {position:absolute;top:50%;left:8px;transform:translateY(-50%);width:14px;height:14px;color:var(--d4-tertiary);pointer-events:none}
 html[data-demo="4"] .projects-toolbar .search :is(#search,#pg-search) {height:24px;min-height:24px;padding:4px 8px 4px 28px;border:0;background:transparent;box-shadow:none;border-radius:0;outline:none;font:450 12px/16px var(--sb-font-body)}
 html[data-demo="4"] .projects-toolbar .search:focus-within {border-color:var(--d4-hover-border);outline:none;box-shadow:none}
 html[data-demo="4"] .projects-toolbar .search:has(input:focus-visible) {outline:2px solid var(--d4-ring);outline-offset:2px}
@@ -141,7 +141,7 @@ html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger):is(:hover,:
 
 html[data-demo="4"] .sidebar-mode-control {width:100%;padding-bottom:8px}
 html[data-demo="4"] body .sidebar-mode-trigger {display:flex;align-items:center;gap:10px;width:191px;height:32px;min-height:32px;padding:8px;border:0;background:transparent;color:var(--muted);box-shadow:none;border-radius:var(--radius-control);font-size:13px;white-space:nowrap}
-html[data-demo="4"] .sidebar-mode-trigger svg {width:16px;height:16px;flex:0 0 16px}
+html[data-demo="4"] .sidebar-mode-trigger :is(svg,.figma-icon) {width:16px;height:16px;flex:0 0 16px}
 html[data-demo="4"] .sidebar-mode-trigger>span {opacity:0}
 html[data-demo="4"] .sidebar:hover .sidebar-mode-trigger>span,html[data-demo="4"] .sidebar:focus-within .sidebar-mode-trigger>span {opacity:1}
 html[data-demo="4"] .sidebar-mode-menu {position:fixed;margin:0;padding:4px;width:172px;border:0;border-radius:var(--radius-input);background:var(--d4-popover);color:var(--d4-fg);box-shadow:var(--d4-shadow)}
@@ -166,7 +166,7 @@ html[data-demo="4"] .sidebar-mode-trigger>span {display:none}
 html[data-demo="4"] .header-brand:after,
 html[data-demo="4"] .topbar .crumb>.d4-crumb-separator {font:300 20px/24px var(--sb-font-body);color:var(--d4-border);letter-spacing:0}
 html[data-demo="4"] body .capacity-alert [data-d4-button].alert-close {font-size:22px;line-height:22px;font-weight:400;display:flex;align-items:center;justify-content:center}
-html[data-demo="4"] body .capacity-alert .alert-close svg {width:18px;height:18px}
+html[data-demo="4"] body .capacity-alert .alert-close :is(svg,.figma-icon) {width:18px;height:18px}
 /* Organization overview follows the same centered content width as projects. */
 html[data-demo="4"] #content:has(>.org-overview) {padding-inline:0}
 html[data-demo="4"] .org-overview {width:min(1100px,calc(100% - 48px));margin-inline:auto}
@@ -174,10 +174,10 @@ html[data-demo="4"] .org-overview {width:min(1100px,calc(100% - 48px));margin-in
 /* Upgrade is the one emphasized rail action. */
 html[data-demo="4"] body .capacitymini .upgrade-entry {background:var(--d4-solid);color:#fff;border-radius:var(--radius-input);box-shadow:0 1px 2px #0002}
 html[data-demo="4"] body .capacitymini .upgrade-entry:hover {background:var(--d4-solid-hover);color:#fff}
-html[data-demo="4"] body .capacitymini .upgrade-entry svg {color:currentColor}
+html[data-demo="4"] body .capacitymini .upgrade-entry :is(svg,.figma-icon) {color:currentColor}
 
 
-html[data-demo="4"] .org-overview .overview-setting-link svg {width:16px;height:16px}
+html[data-demo="4"] .org-overview .overview-setting-link :is(svg,.figma-icon) {width:16px;height:16px}
 
 /* Tag manager drawer: panel-reveal motion, with a soft backdrop fade. */
 @keyframes d4-panel-reveal {from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
@@ -232,14 +232,14 @@ html[data-demo="4"] [data-d4-tooltip]::after {transform:translateY(-4px) scale(.
 html[data-demo="4"] [data-d4-tooltip]:hover::after,html[data-demo="4"] [data-d4-tooltip]:focus-visible::after {transform:translateY(0) scale(1)}
 html[data-demo="4"] :is(.info-tip [role=tooltip],.inline-help [role=tooltip],.card-text-tooltip,.project-fullname) {animation:d4-tooltip-reveal 180ms cubic-bezier(.22,1,.36,1) both}
 @keyframes d4-tooltip-reveal {from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-/* Accordion-style arrow rotation for every expandable control. */
-html[data-demo="4"] :is(summary,button[aria-expanded],.single-select-trigger,.filter-trigger,.crumb-org-switch) > svg:last-child {transition:transform 220ms cubic-bezier(.22,1,.36,1)}
-html[data-demo="4"] :is(summary,button[aria-expanded])[aria-expanded="true"] > svg:last-child {transform:rotate(180deg)}
-html[data-demo="4"] .single-select-trigger[aria-expanded="true"] > svg:last-child,
-html[data-demo="4"] .filter-trigger[aria-expanded="true"] > svg:last-child {transform:rotate(-90deg)}
-html[data-demo="4"] details[open] > summary > svg:last-child {transform:rotate(180deg)}
-html[data-demo="4"] .crumb-org-switch[aria-expanded="true"] > svg:last-child {transform:rotate(-90deg)}
-@media(prefers-reduced-motion:reduce){html[data-demo="4"] :is(summary,button[aria-expanded],.single-select-trigger,.filter-trigger,.crumb-org-switch)>svg:last-child{transition:none}html[data-demo="4"] :is(.info-tip [role=tooltip],.inline-help [role=tooltip],.card-text-tooltip,.project-fullname){animation:none}}
+/* Only chevrons rotate when controls expand. */
+html[data-demo="4"] :is(summary,button[aria-expanded],.single-select-trigger,.filter-trigger,.crumb-org-switch) > .lucide-chevron-right:last-child {transition:transform 220ms cubic-bezier(.22,1,.36,1)}
+html[data-demo="4"] :is(summary,button[aria-expanded])[aria-expanded="true"] > .lucide-chevron-right:last-child {transform:rotate(180deg)}
+html[data-demo="4"] .single-select-trigger[aria-expanded="true"] > :is(svg,.figma-icon):last-child,
+html[data-demo="4"] .filter-trigger[aria-expanded="true"] > .lucide-chevron-right:last-child {transform:rotate(-90deg)}
+html[data-demo="4"] details[open] > summary > .lucide-chevron-right:last-child {transform:rotate(180deg)}
+html[data-demo="4"] .crumb-org-switch[aria-expanded="true"] > .lucide-chevron-right:last-child {transform:rotate(-90deg)}
+@media(prefers-reduced-motion:reduce){html[data-demo="4"] :is(summary,button[aria-expanded],.single-select-trigger,.filter-trigger,.crumb-org-switch)>.lucide-chevron-right:last-child{transition:none}html[data-demo="4"] :is(.info-tip [role=tooltip],.inline-help [role=tooltip],.card-text-tooltip,.project-fullname){animation:none}}
 /* Changelog-card treatment: preserve project data while emphasizing title, update meta and bookmark action. */
 html[data-demo="4"] #project-results .project-card,
 html[data-demo="4"] .org-overview .project-card {position:relative;overflow:hidden;border-radius:var(--radius-card);background:var(--d4-card);box-shadow:0 1px 2px #0000000b,0 8px 24px #00000008;transition:border-color 180ms ease,box-shadow 220ms cubic-bezier(.22,1,.36,1),transform 220ms cubic-bezier(.22,1,.36,1)}
@@ -263,8 +263,8 @@ html[data-demo="4"] #project-results .card-update {color:var(--d4-tertiary)}
 html[data-demo="4"] #project-results .card-bottom {border-top:0}
 html[data-demo="4"] #project-results .project-card::before,
 html[data-demo="4"] #project-results .project-card:hover::before {opacity:0}
-html[data-demo="4"] #project-results .project-card-menu > summary > svg:last-child,
-html[data-demo="4"] #project-results .project-card-menu[open] > summary > svg:last-child {transform:none!important;transition:none!important}
+html[data-demo="4"] #project-results .project-card-menu > summary > :is(svg,.figma-icon):last-child,
+html[data-demo="4"] #project-results .project-card-menu[open] > summary > :is(svg,.figma-icon):last-child {transform:none!important;transition:none!important}
 /* Project titles remain clean links without hover underlines. */
 html[data-demo="4"] #project-results .projecttitle,
 html[data-demo="4"] #project-results .projecttitle:hover {text-decoration:none!important}
@@ -287,8 +287,8 @@ html[data-demo="4"] .org-overview .card-bottom {border-top:0}
 html[data-demo="4"] .org-overview .card-pin {transition:opacity 160ms ease,color 160ms ease,transform 220ms cubic-bezier(.22,1,.36,1);border:0;background:transparent;box-shadow:none}
 html[data-demo="4"] .org-overview .card-pin:hover {color:var(--d4-primary);background:transparent;transform:translateY(-1px)}
 html[data-demo="4"] .org-overview .card-pin.active {opacity:1;color:var(--d4-primary)}
-html[data-demo="4"] .org-overview .project-card-menu > summary > svg:last-child,
-html[data-demo="4"] .org-overview .project-card-menu[open] > summary > svg:last-child {transform:none!important;transition:none!important}
+html[data-demo="4"] .org-overview .project-card-menu > summary > :is(svg,.figma-icon):last-child,
+html[data-demo="4"] .org-overview .project-card-menu[open] > summary > :is(svg,.figma-icon):last-child {transform:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){html[data-demo="4"] .org-overview .project-card{transition:none}html[data-demo="4"] .org-overview .project-card:hover{transform:none}}
 html[data-demo="4"] .org-overview .projecttitle,
 html[data-demo="4"] .org-overview .projecttitle:hover {text-decoration:none!important;background:transparent!important;box-shadow:none!important;color:var(--d4-fg)}
@@ -311,10 +311,10 @@ html[data-demo="4"] .projects-toolbar .search input::placeholder {color:var(--d4
 html[data-demo="4"] #modal.command-dialog .command-search input {font-size:16px;line-height:24px}
 html[data-demo="4"] #modal.command-dialog .command-result {transition:background-color 160ms ease,color 160ms ease}
 html[data-demo="4"] #modal.command-dialog .command-search:focus-within {outline:2px solid var(--d4-ring);outline-offset:1px;border-radius:var(--radius-control)}
-html[data-demo="4"] #modal.command-dialog .command-search:focus-within > svg {color:var(--d4-primary)}
+html[data-demo="4"] #modal.command-dialog .command-search:focus-within > :is(svg,.figma-icon) {color:var(--d4-primary)}
 /* Organization switch chevron points upward while its menu is active. */
-html[data-demo="4"] .crumb-org-switch[aria-expanded="true"] > svg:last-child {transform:rotate(-90deg)!important}
-html[data-demo="4"] .crumb-org-switch[aria-expanded="false"] > svg:last-child {transform:rotate(90deg)!important}
+html[data-demo="4"] .crumb-org-switch[aria-expanded="true"] > .lucide-chevron-right:last-child {transform:rotate(-90deg)!important}
+html[data-demo="4"] .crumb-org-switch[aria-expanded="false"] > .lucide-chevron-right:last-child {transform:rotate(90deg)!important}
 /* Tooltip open/close uses the same eased reveal and reverse fade. */
 html[data-demo="4"] [data-d4-tooltip]::after {will-change:opacity,transform}
 html[data-demo="4"] [data-d4-tooltip]:not(:hover):not(:focus-visible)::after {transition-delay:0ms}
@@ -412,7 +412,7 @@ html[data-demo="4"] body .capacitymini .upgrade-entry::before {
   mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
 html[data-demo="4"] body .capacitymini .upgrade-entry:hover { filter: brightness(1.1); }
-html[data-demo="4"] body .capacitymini .upgrade-entry svg { color: #fff; fill: #fff; stroke-width: 1.4; }
+html[data-demo="4"] body .capacitymini .upgrade-entry :is(svg,.figma-icon) { color: #fff; fill: #fff; stroke-width: 1.4; }
 
 html[data-demo="4"] {
   --upgrade-surface: radial-gradient(ellipse at center, #c63150 0%, #d74760 44%, #eb8995 78%, #f4c2bf 100%);
@@ -422,7 +422,7 @@ html[data-demo="4"][data-theme="dark"] {
   --upgrade-surface: radial-gradient(ellipse at center, #a92b46 0%, #bc3854 44%, #cc6073 78%, #d9909b 100%);
   --upgrade-shadow: inset 0 0 0 1px #ffd3d54d, inset 0 2px 5px #ffc6cf40, inset 0 -2px 4px #f79da533, 0 1px 3px #0005;
 }
-html[data-demo="4"] body .capacitymini .upgrade-entry svg {fill:none;flex-shrink:0;}
+html[data-demo="4"] body .capacitymini .upgrade-entry :is(svg,.figma-icon) {fill:none;flex-shrink:0;}
 
 /* Keep the supplied star and upgrade surface in balance with the compact UI. */
 html[data-demo="4"] {
@@ -435,7 +435,7 @@ html[data-demo="4"][data-theme="dark"] {
 }
 html[data-demo="4"] body .capacitymini .upgrade-entry {border-radius:var(--radius-input) !important;}
 html[data-demo="4"] body .capacitymini .upgrade-entry::before {display:none;}
-html[data-demo="4"] body .capacitymini .upgrade-entry svg {fill:currentColor;stroke:none;width:14px;height:14px;}
+html[data-demo="4"] body .capacitymini .upgrade-entry :is(svg,.figma-icon) {fill:currentColor;stroke:none;width:14px;height:14px;}
 html[data-demo="4"] body .capacitymini .upgrade-entry:hover {filter:brightness(1.08);}
 
 /* Hover changes the surface only; foreground colors retain their resting state. */
@@ -454,7 +454,7 @@ html[data-demo="4"] body .capacitymini .upgrade-entry:hover {filter:brightness(1
     filter:none;
     box-shadow:none !important;
   }
-  html[data-demo="4"] body .capacitymini .upgrade-entry:hover svg {color:inherit;}
+  html[data-demo="4"] body .capacitymini .upgrade-entry:hover :is(svg,.figma-icon) {color:inherit;}
 }
 
 /* Upgrade CTA keeps its shape and saturated gradient during hover. */
@@ -488,7 +488,7 @@ html[data-demo="4"] #modal.command-dialog .command-search {
   background:var(--d4-field) !important;
   box-shadow:none !important;
 }
-html[data-demo="4"] #modal.command-dialog .command-search > svg { flex:0 0 16px; width:16px; height:16px; color:var(--d4-tertiary); }
+html[data-demo="4"] #modal.command-dialog .command-search > :is(svg,.figma-icon) { flex:0 0 16px; width:16px; height:16px; color:var(--d4-tertiary); }
 html[data-demo="4"] #modal.command-dialog .command-search input {
   flex:1;
   width:auto;
@@ -506,7 +506,7 @@ html[data-demo="4"] #modal.command-dialog .command-search:focus-within {
   outline:2px solid var(--d4-ring);
   outline-offset:1px;
 }
-html[data-demo="4"] #modal.command-dialog .command-search:focus-within > svg { color:var(--d4-primary); }
+html[data-demo="4"] #modal.command-dialog .command-search:focus-within > :is(svg,.figma-icon) { color:var(--d4-primary); }
 
 /* Header resource controls keep their circular shape in every interaction state. */
 html[data-demo="4"] body .topbar .header-resources > :is(a,button),
@@ -522,10 +522,10 @@ html[data-demo="4"] body .topbar .header-resources > :is(a,button):hover {
 }
 
 /* QingIcon owns the path geometry; existing control sizing and theme colors remain in place. */
-html[data-demo="4"] body svg.qingicon,
-html[data-demo="4"] body svg.lucide {fill:none;}
-html[data-demo="4"] body .capacitymini .upgrade-entry svg {fill:none;stroke:none;}
-html[data-demo="4"] .sidebar-mode-menu svg {width:14px;height:14px;}
+html[data-demo="4"] body :is(svg,.figma-icon).qingicon,
+html[data-demo="4"] body :is(svg,.figma-icon).lucide {fill:none;}
+html[data-demo="4"] body .capacitymini .upgrade-entry :is(svg,.figma-icon) {fill:none;stroke:none;}
+html[data-demo="4"] .sidebar-mode-menu :is(svg,.figma-icon) {width:14px;height:14px;}
 
 /* Equal access-scope and member-status badge geometry. */
 html[data-demo="4"] body :is(.scope-badge, .organization-content td > .badge, .member-detail-fields dd > .badge),
@@ -584,7 +584,7 @@ html[data-demo="4"] .shell > .main > .capacity-alert {padding-left:32px;padding-
   color:var(--muted) !important;
   box-shadow:none !important;
  }
- html[data-demo="4"] body .topbar .header-resources > a:is(:nth-child(1),:nth-child(2)):hover svg {color:inherit !important;}
+ html[data-demo="4"] body .topbar .header-resources > a:is(:nth-child(1),:nth-child(2)):hover :is(svg,.figma-icon) {color:inherit !important;}
 }
 
 /* Completed reveal must not establish a containing block for fixed-position menus. */
@@ -607,7 +607,7 @@ html[data-demo="4"] body .capacitymini .upgrade-entry:hover {
  box-shadow:none !important;
  filter:none !important;
 }
-html[data-demo="4"] body .capacitymini .upgrade-entry svg {color:inherit !important;}
+html[data-demo="4"] body .capacitymini .upgrade-entry :is(svg,.figma-icon) {color:inherit !important;}
 @media(hover:hover) and (pointer:fine) {
  html[data-demo="4"] body .capacitymini .upgrade-entry:hover {
   background:color-mix(in srgb,var(--d4-primary) 10%,transparent) !important;
@@ -622,18 +622,18 @@ html[data-demo="4"] .single-select-option[aria-selected="true"] .single-select-c
  border:0;
  border-radius:0;
 }
-html[data-demo="4"] .single-select-check svg {width:14px;height:14px;fill:none;}
+html[data-demo="4"] .single-select-check :is(svg,.figma-icon) {width:14px;height:14px;fill:none;}
 /* QingIcon chevron points right in the source: +90 is down, -90 is up. */
-html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger) > svg:last-child {
+html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger) > :is(svg,.figma-icon):last-child {
  transform:rotate(90deg) !important;
  transform-origin:center;
  transition:transform 180ms cubic-bezier(.22,1,.36,1) !important;
 }
-html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger)[aria-expanded="true"] > svg:last-child {
+html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger)[aria-expanded="true"] > :is(svg,.figma-icon):last-child {
  transform:rotate(-90deg) !important;
 }
 @media(prefers-reduced-motion:reduce) {
- html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger) > svg:last-child {transition:none !important;}
+ html[data-demo="4"] body :is(.filter-trigger,.single-select-trigger) > :is(svg,.figma-icon):last-child {transition:none !important;}
 }
 
 /* Top-layer positioning avoids transformed ancestors and table clipping. */
