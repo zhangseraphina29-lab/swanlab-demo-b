@@ -26,4 +26,6 @@
 - [src/styles/fireworks-tokens.css:91](../../../src/styles/fireworks-tokens.css)：`--bg-canvas: var(--neutral-900)`
 - [src/styles/fireworks-neutral-tokens.css:68](../../../src/styles/fireworks-neutral-tokens.css)：`--text-primary: var(--neutral-900)`
 - [src/styles/fireworks-neutral-tokens.css:92](../../../src/styles/fireworks-neutral-tokens.css)：`--bg-canvas: var(--neutral-900)`
+- [src/styles/figma-system.css:574](../../../src/styles/figma-system.css)：`--action-primary: var(--neutral-900)`
+- [src/styles/figma-system.css:574](../../../src/styles/figma-system.css)：`--action-active: var(--neutral-900)`
 <!-- generated:end -->

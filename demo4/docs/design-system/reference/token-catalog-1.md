@@ -7,10 +7,10 @@
 | --- | ---: |
 | [`--accent`](../tokens/accent.md) | 5 |
 | [`--action`](../tokens/action.md) | 5 |
-| [`--action-active`](../tokens/action-active.md) | 8 |
-| [`--action-hover`](../tokens/action-hover.md) | 9 |
-| [`--action-primary`](../tokens/action-primary.md) | 8 |
-| [`--action-text`](../tokens/action-text.md) | 5 |
+| [`--action-active`](../tokens/action-active.md) | 9 |
+| [`--action-hover`](../tokens/action-hover.md) | 10 |
+| [`--action-primary`](../tokens/action-primary.md) | 9 |
+| [`--action-text`](../tokens/action-text.md) | 6 |
 | [`--activity-experiment`](../tokens/activity-experiment.md) | 2 |
 | [`--alert-fill`](../tokens/alert-fill.md) | 2 |
 | [`--alert-stripe`](../tokens/alert-stripe.md) | 2 |
