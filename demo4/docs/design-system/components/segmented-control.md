@@ -23,3 +23,7 @@
 - [src/styles/lucide-theme.css:23](../../../src/styles/lucide-theme.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+## 2026-12-02 · 项目视图顺序
+
+来源：用户批注。所有项目默认列表视图，列表图标在左、卡片图标在右，保留用户主动选择的视图偏好；视觉顺序与 DOM 顺序一致。

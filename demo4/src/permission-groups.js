@@ -44,7 +44,7 @@ export function validateGroup(s,org,draft,id){
  if(restricted.length)throw Error('缺少以下项目的授权管理权：'+restricted.map(p=>p.name).join('、'));
  return value;
 }
-export function groupImpact(org,id,draft){const before=groupsFor(org).find(g=>g.id===id),copy=structuredClone(org);copy.permissionGroups=groupsFor(copy).filter(g=>g.id!==id);if(draft)copy.permissionGroups.push({...draft,id:id||'draft'});const people=new Set([...(before?.memberIds||[]),...(draft?.memberIds||[])]),projects=new Set([...Object.keys(before?.projects||{}),...Object.keys(draft?.projects||{})]),rows=[];for(const uid of people)for(const pid of projects){const p=org.projects.find(p=>p.id===pid),m=activeMember(org,uid);if(!p||!m)continue;const oldGroup=groupMemberRole(before,uid,pid),newGroup=groupMemberRole(draft,uid,pid);if(oldGroup!==newGroup){const next=effectivePermission(copy,p,uid);rows.push({member:m.name,project:p.name,before:effectivePermission(org,p,uid).role,after:next.role,sources:next.sources});}}return rows;}
+export function groupImpact(org,id,draft){const before=groupsFor(org).find(g=>g.id===id),copy=structuredClone(org);copy.permissionGroups=groupsFor(copy).filter(g=>g.id!==id);if(draft)copy.permissionGroups.push({...draft,id:id||'draft'});const people=new Set([...(before?.memberIds||[]),...(draft?.memberIds||[])]),projects=new Set([...Object.keys(before?.projects||{}),...Object.keys(draft?.projects||{})]),rows=[];for(const uid of people)for(const pid of projects){const p=org.projects.find(p=>p.id===pid),m=activeMember(org,uid);if(!p||!m)continue;const oldGroup=groupMemberRole(before,uid,pid),newGroup=groupMemberRole(draft,uid,pid);if(oldGroup!==newGroup){const next=effectivePermission(copy,p,uid);rows.push({member:m.name,project:p.name,before:effectivePermission(org,p,uid).role,after:next.role,sources:next.sources,beforeActions:effectivePermission(org,p,uid).actions,afterActions:next.actions});}}return rows;}
 export function recordPermissionChange(s,org,type,before,after){org.permissionChanges??=[];const entry={id:crypto.randomUUID(),actor:s.user,actorName:s.profiles?.[s.user]?.name||org.members.find(m=>m.id===s.user)?.name||s.user,at:new Date().toISOString(),type,before:structuredClone(before),after:structuredClone(after)};entry.details=groupChangeDetails(org,entry);org.permissionChanges.push(entry);}
 export function savePermissionGroup(s,org,draft,id){const value=validateGroup(s,org,draft,id),before=groupsFor(org).find(g=>g.id===id)||null,g={...value,id:id||'group-'+crypto.randomUUID(),updatedAt:s.now,createdAt:before?.createdAt||s.now};org.permissionGroups=groupsFor(org).filter(g=>g.id!==id).concat(g);recordPermissionChange(s,org,before?'update-group':'create-group',before,g);return g;}
 export function deletePermissionGroup(s,org,id){manager(s,org);const before=groupsFor(org).find(g=>g.id===id);if(!before)throw Error('自定义角色不存在');org.recycledPermissionGroups??=[];org.recycledPermissionGroups.push({...structuredClone(before),deletedAt:s.now});org.permissionGroups=groupsFor(org).filter(g=>g.id!==id);recordPermissionChange(s,org,'delete-group',before,null);}
@@ -73,4 +73,12 @@ export function restorePermissionGroup(s,org,id){
  org.recycledPermissionGroups=org.recycledPermissionGroups.filter(g=>g.id!==id);
  recordPermissionChange(s,org,'restore-group',before,group);
  return group;
+}
+
+export function groupGrantEffects(org,project,group){
+ const copy=structuredClone(org),id=group.id||'draft-group';
+ copy.permissionGroups=groupsFor(copy).filter(g=>g.id!==id);
+ const baseline=new Map(group.memberIds.map(uid=>[uid,effectivePermission(copy,project,uid)]));
+ copy.permissionGroups.push({...structuredClone(group),id});
+ return group.memberIds.flatMap(uid=>{const member=activeMember(org,uid);if(!member)return [];const before=baseline.get(uid),after=effectivePermission(copy,project,uid);return [{name:member.name,before:before.role,after:after.role,sources:after.sources,actions:after.actions,unchanged:before.actions.length===after.actions.length&&before.actions.every(action=>after.actions.includes(action))}];});
 }
