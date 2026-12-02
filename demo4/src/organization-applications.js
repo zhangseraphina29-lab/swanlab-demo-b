@@ -67,3 +67,16 @@ export function leaveJoinFlow(state){
  if(target){state.orgId=target.orgId;state.page=target.page;state.registration=null;}
  else if(state.registration)state.registration.step='organizations';
 }
+
+// Add these demo requests once; reviewing them must not recreate pending requests.
+export function ensureDemoApplications(state){
+ if(state.previewDataMode==='empty')return;
+ for(const org of state.orgs){
+  if(org.demoApplicationsVersion===1)continue;
+  org.joinApplications??=[];
+  for(const [index,name,email,reason] of [[1,'沈清','shenqing@example.com','希望加入组织参与模型评测'],[2,'顾言','guyan@example.com','申请参与项目协作']]){
+   if(!org.joinApplications.some(a=>a.email===email)&&!org.members.some(m=>m.email===email))org.joinApplications.push({id:org.id+'-demo-application-'+index,name,email,reason,status:'pending',createdAt:new Date(Date.parse(state.now||'2026-12-02T09:00:00Z')-index*3600000).toISOString()});
+  }
+  org.demoApplicationsVersion=1;
+ }
+}

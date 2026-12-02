@@ -1,3 +1,4 @@
+import {ensureAvatarInitial} from './avatar.js';
 import {allowedProjectRoles, groupsFor, savePermissionGroup, effectivePermission, explicitSources, canAuthorize, projectMemberIds, detachProjectGroups, removeGroupMemberships, recordPermissionChange} from './permission-groups.js';
 export const CONFIG={freeMemberLimit:10,publicMemberLimit:100,warningRatio:.8,GB:1e9,inviteDays:7,plans:[{gb:100,price:49},{gb:500,price:199}]};
 export const names=['林知远','陈雨','张楠','许墨','王宁','周舟','李可','杨帆','赵一','苏青','郑言','何川'];
@@ -56,7 +57,8 @@ export function upgradePrototypeState(s){
  s.profiles??={};
  if(!s.cardUpdateFixtures){for(const org of s.orgs){for(const [index,hours,user] of [[0,2,'u0'],[1,5,'u2'],[2,24,'u1']]){const p=org.projects.find(p=>p.id===org.id+'p'+index);if(p&&!p.lastExperimentBy){p.lastExperimentAt=new Date(Date.parse(s.now)-hours*3600000).toISOString();p.lastExperimentBy=user;}}}s.cardUpdateFixtures=true;}
 
- for(const org of s.orgs){delete org.folders;for(const p of org.projects){delete p.folder;p.createdBy??=org.owner;p.createdAt??=p.updated+'T00:00:00Z';}for(const m of org.members){if(!m.joinedAtTime&&typeof m.joinedAt==='number'&&/^u\d+$/.test(m.id)&&['free','paid','trial'].includes(org.id)){m.joinedAtTime=`2026-10-${String(1+Number(m.id.slice(1))).padStart(2,'0')}T09:30:00+08:00`;}s.profiles[m.id]??={name:m.name,bio:m.id==='u0'?'让实验可复现，让探索有迹可循。':'记录实验，与团队一起探索。'};}}
+ for(const org of s.orgs){delete org.folders;for(const p of org.projects){delete p.folder;p.createdBy??=org.owner;p.createdAt??=p.updated+'T00:00:00Z';}for(const m of org.members){if(!m.joinedAtTime&&typeof m.joinedAt==='number'&&/^u\d+$/.test(m.id)&&['free','paid','trial'].includes(org.id)){m.joinedAtTime=`2026-10-${String(1+Number(m.id.slice(1))).padStart(2,'0')}T09:30:00+08:00`;}s.profiles[m.id]??={name:m.name,bio:m.id==='u0'?'让实验可复现，让探索有迹可循。':'记录实验，与组织一起探索。'};}}
+ for(const profile of Object.values(s.profiles))ensureAvatarInitial(profile);
  s.version=2;if(s.page==='categories')s.page='projects';return s;
 }
 export function profileProjects(s){

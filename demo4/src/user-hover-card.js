@@ -4,7 +4,7 @@ export function setupUserHoverCards(root,{person,esc,openProfile}) {
   const user=person(trigger.dataset.userCard);if(!user)return;
   trigger.dataset.cardReady='true';trigger.tabIndex=0;trigger.setAttribute('aria-label',`${user.name}的用户信息`);
   const card=document.createElement('section');card.className='user-hover-card';card.setAttribute('popover','manual');card.setAttribute('aria-label',`${user.name}的用户信息`);
-  card.innerHTML=`<div class="user-card-identity"><span class="avatar">${user.avatar?`<img src="${esc(user.avatar)}" alt="">`:esc(user.name.slice(-2))}</span><div><strong>${esc(user.name)}</strong><p>@${esc(user.username)}</p></div></div>${user.role?`<div class="user-card-role">${esc(user.role)}</div>`:''}${user.frozen?'<span class="badge red">已冻结</span>':''}<button type="button" class="ghost user-card-profile">查看个人主页</button>`;
+  card.innerHTML=`<div class="user-card-identity"><span class="avatar">${user.avatar?`<img src="${esc(user.avatar)}" alt="">`:esc(user.avatarInitial)}</span><div><strong>${esc(user.name)}</strong><p>@${esc(user.username)}</p></div></div>${user.role?`<div class="user-card-role">${esc(user.role)}</div>`:''}${user.frozen?'<span class="badge red">已冻结</span>':''}<button type="button" class="ghost user-card-profile">查看个人主页</button>`;
   (trigger.closest('dialog')||trigger.closest('.content')||trigger.closest('.shell')||trigger.parentElement).append(card);
   let timer;
   const hide=()=>{clearTimeout(timer);card.hidePopover();};
