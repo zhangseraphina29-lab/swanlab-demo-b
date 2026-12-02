@@ -195,3 +195,15 @@ export function saveProjectWithPermissions(s,id,data,groupRoles){
  recordPermissionChange(staged,org,before?'update-project-permissions':'create-project',before,project);
  Object.assign(currentOrg(s),org);return currentOrg(s).projects.find(p=>p.id===project.id);
 }
+
+export function loginOrganizations(s){
+ const email=s.orgs.flatMap(org=>org.members).find(m=>m.id===s.user)?.email?.toLowerCase();
+ return s.orgs.filter(org=>org.members.some(m=>m.status==='active'&&(email?m.email?.toLowerCase()===email:m.id===s.user)));
+}
+export function finishLogin(s){s.loggedOut=false;s.registration=null;const orgs=loginOrganizations(s);s.page=orgs.length>1?'selectOrganization':orgs.length===1?'orgOverview':'auth';if(orgs.length===1)enterLoginOrganization(s,orgs[0].id);rememberAccount(s);}
+export function enterLoginOrganization(s,id){
+ const org=loginOrganizations(s).find(org=>org.id===id);if(!org)throw Error('无法进入该组织');
+ const email=s.orgs.flatMap(o=>o.members).find(m=>m.id===s.user)?.email?.toLowerCase();
+ const member=org.members.find(m=>m.status==='active'&&(email?m.email?.toLowerCase()===email:m.id===s.user));
+ s.user=member.id;s.orgId=org.id;s.page='orgOverview';s.projectId=null;
+}

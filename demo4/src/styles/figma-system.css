@@ -617,3 +617,13 @@ html[data-demo="4"] body .org-overview .overview-application-notice{background:v
 .overview-application-message>.lucide{width:18px;height:18px;flex:0 0 18px;color:var(--brand-text)}
 
 .usage-project-count{margin-left:8px;color:var(--text-secondary);font-size:12px;font-weight:400;white-space:nowrap}
+
+.organization-selection{width:min(480px,calc(100% - 48px));margin:80px auto}
+.organization-selection h1{font-size:24px;line-height:32px;margin:0 0 8px}
+.organization-selection header>p{color:var(--text-secondary);margin:0 0 24px}
+.organization-selection-list{display:flex;flex-direction:column;gap:12px}
+html[data-demo="4"] body .organization-selection-item{display:flex;align-items:center;gap:16px;width:100%;height:auto;min-height:72px;padding:16px;text-align:left;background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:4px}
+.organization-selection-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.organization-selection-item>.lucide{width:16px;height:16px;flex-shrink:0;color:var(--text-secondary)}
+html[data-demo="4"] body .organization-selection-item:hover{background:var(--brand-soft);border-color:var(--border-accent)}
+.organization-selection .org-avatar-small img{width:100%;height:100%;object-fit:cover}

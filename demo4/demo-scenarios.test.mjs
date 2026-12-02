@@ -18,3 +18,13 @@ test('invitation links retain the selected role and enforce owner-only administr
 test('public project authorization is available without a purchase flow',()=>{
  const s=scenario('public');const project=M.saveProjectWithPermissions(s,null,{name:'new-project',desc:'',scope:'MEMBERS',members:{u0:'管理',u3:'查看'},tags:[]},{});assert.equal(project.members.u3,'查看');
 });
+
+test('login requires organization choice for multiple active memberships and validates the destination',()=>{
+ const s=scenario('private');M.finishLogin(s);assert.equal(s.page,'selectOrganization');
+ assert.equal(M.loginOrganizations(s).length,3);
+ M.enterLoginOrganization(s,'paid');assert.equal(s.orgId,'paid');assert.equal(s.page,'orgOverview');
+ s.orgs.find(o=>o.id==='free').members.find(m=>m.id===s.user).status='disabled';
+ assert.throws(()=>M.enterLoginOrganization(s,'free'),/无法进入/);
+ s.orgs.find(o=>o.id==='trial').members.find(m=>m.id===s.user).status='disabled';
+ M.finishLogin(s);assert.equal(s.page,'orgOverview');assert.equal(s.orgId,'paid');
+});
