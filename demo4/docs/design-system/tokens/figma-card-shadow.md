@@ -24,4 +24,5 @@
 - [src/styles/figma-system.css:94](../../../src/styles/figma-system.css)：`box-shadow: var(--figma-card-shadow)`
 - [src/styles/figma-system.css:281](../../../src/styles/figma-system.css)：`box-shadow: var(--figma-card-shadow)`
 - [src/styles/figma-system.css:375](../../../src/styles/figma-system.css)：`box-shadow: var(--figma-card-shadow)`
+- [src/styles/figma-system.css:592](../../../src/styles/figma-system.css)：`box-shadow: var(--figma-card-shadow)`
 <!-- generated:end -->

@@ -583,3 +583,37 @@ html[data-demo="4"] body .admin-project-toolbar .filter-trigger {width:100%}
  html[data-demo="4"] body .organization-danger button.danger:not([data-variant="text"]) {background:transparent!important;border:1px solid var(--danger-text)!important;color:var(--danger-text)!important;box-shadow:none!important}
  html[data-demo="4"] body .organization-danger button.danger:not([data-variant="text"]):hover:not(:disabled) {background:color-mix(in srgb,var(--danger-text) 8%,var(--bg-canvas))!important;border-color:var(--danger-text)!important;color:var(--danger-text)!important}
 }
+
+@layer pr3-interactions {
+ html[data-demo="4"] body .user-hover-card .user-card-profile {display:inline-flex!important;padding:0!important;min-height:20px;height:auto;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--brand-text)!important;font-size:13px}
+ html[data-demo="4"] body .user-hover-card .user-card-profile:hover {color:var(--text-secondary)!important}
+}
+.pg-roster {position:relative;display:inline-block;max-width:100%}
+.pg-roster-tooltip {display:none;position:absolute;z-index:60;top:100%;left:0;width:300px;max-width:calc(100vw - 40px);padding:12px;border:1px solid var(--border-subtle);border-radius:4px;background:var(--bg-canvas);color:var(--text-primary);box-shadow:var(--figma-card-shadow);font-size:12px}
+.pg-roster:is(:hover,:focus-within) .pg-roster-tooltip {display:block}
+.pg-roster-tooltip ul {list-style:none;padding:0;margin:8px 0 0;max-height:280px;overflow:auto}
+.pg-roster-tooltip li {display:flex;align-items:center;gap:8px;padding:6px 0}
+.pg-roster-tooltip li>div {min-width:0;overflow-wrap:anywhere}
+.pg-roster-tooltip li small {display:block;color:var(--text-secondary)}
+
+/* Existing external collaborators remain separate from organization members. */
+.collaborator-list{display:flex;flex-direction:column;gap:16px;padding:16px;border:1px solid var(--border-default);border-radius:8px}
+.collaborator-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px}
+.collaborator-row small{display:block;color:var(--text-secondary);margin-top:4px}
+.collaborator-row>.row{min-width:0;flex:1}
+.collaborator-row .single-select{width:160px;flex-shrink:0}
+.collaborator-row .single-select-trigger{width:100%}
+
+/* Table help uses the top layer to escape the horizontal table scroll area. */
+html .inline-help .table-help-popover{position:fixed;inset:auto;margin:0;bottom:auto;max-width:min(300px,calc(100vw - 16px))}
+html .inline-help .table-help-popover:not(:popover-open){display:none}
+html .inline-help .table-help-popover:popover-open{display:block}
+
+html[data-demo="4"] body .sidebar .capacitymini .admin-dashboard-entry{justify-content:flex-start!important;text-align:left}
+html[data-demo="4"] body .sidebar .capacitymini .admin-dashboard-entry>:is(svg,.figma-icon){margin:0;flex:0 0 18px}
+html[data-demo="4"] body .sidebar .capacitymini .admin-dashboard-entry>.nav-label{flex:0 0 auto;transform:none;text-align:left}
+html[data-demo="4"] body .org-overview .overview-application-notice{background:var(--brand-soft);border-color:var(--border-accent)}
+.overview-application-message{display:flex;align-items:center;gap:10px;min-width:0}
+.overview-application-message>.lucide{width:18px;height:18px;flex:0 0 18px;color:var(--brand-text)}
+
+.usage-project-count{margin-left:8px;color:var(--text-secondary);font-size:12px;font-weight:400;white-space:nowrap}
