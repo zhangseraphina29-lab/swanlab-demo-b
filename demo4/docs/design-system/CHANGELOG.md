@@ -126,3 +126,7 @@ API Key 撤销改为删除，确认框同步；绑定组织仅失败时显示错
 
 [2026-11-25 变更记录](CHANGELOG-20261125.md)
 
+
+## 2026-12-03 · 修复线上图标缺失
+
+图标地址根据页面 baseURI 解析为绝对 URL，避免生产 CSS 将路径解析为 assets/assets。生产构建验证图标恢复显示。关联：[图标](foundations/iconography.md)

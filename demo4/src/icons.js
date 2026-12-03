@@ -201,6 +201,7 @@ export const figmaIcons = {
 export function renderIcon(name) {
  const asset=figmaIcons[name];
  const classes=`lucide lucide-${iconNames[name]||iconNames.project}`;
- if(asset)return `<span class="${classes} figma-icon" aria-hidden="true" style="--figma-icon-url:url(assets/figma-858/${asset.file});--figma-icon-size:${asset.width}% ${asset.height}%"></span>`;
+ const assetUrl=asset?new URL(`assets/figma-858/${asset.file}`,typeof document==='undefined'?'http://localhost/':document.baseURI).href:'';
+ if(asset)return `<span class="${classes} figma-icon" aria-hidden="true" style="--figma-icon-url:url(${assetUrl});--figma-icon-size:${asset.width}% ${asset.height}%"></span>`;
  return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconNodes[name]||iconNodes.project}</svg>`;
 }
