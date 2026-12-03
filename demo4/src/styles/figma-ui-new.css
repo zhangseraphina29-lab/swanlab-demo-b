@@ -308,3 +308,29 @@ html[data-demo="4"] body .recent-update-list .recent-flask>:is(svg,.figma-icon) 
  html[data-demo="4"] body button.primary:hover:not(:disabled) {background:#383838!important;border-color:#383838!important;}
  html[data-demo="4"] body button.primary:active:not(:disabled) {background:#111111!important;border-color:#111111!important;}
 }
+
+/* December 3 browser review: shared hairlines and overview details. */
+@layer ui-border-width {
+ html[data-demo="4"] body *,
+ html[data-demo="4"] body *::before,
+ html[data-demo="4"] body *::after {border-width:.5px!important;outline-width:.5px!important;}
+}
+@layer ui-merge-fixes {
+ html[data-demo="4"] body .shell>.sidebar {background:#fff!important;}
+ html[data-demo="4"] body .org-overview .profile-avatar {width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;flex:0 0 56px!important;aspect-ratio:1;overflow:hidden;}
+ html[data-demo="4"] body .org-overview .profile-avatar>img {display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;}
+ html[data-demo="4"] body #content .recent-update-filter>summary {font-size:12px!important;line-height:20px!important;}
+ html[data-demo="4"] body .overview-application-notice>button.ghost {border-style:solid!important;border-color:#DADDE5!important;background:#fff!important;border-radius:4px;min-height:32px;padding:6px 12px!important;}
+ html[data-demo="4"] body .overview-application-notice>button.ghost:hover {background:#F7F7F9!important;}
+}
+
+@layer ui-merge-fixes {html[data-demo="4"] body .shell>.topbar {background:#fff!important;}}
+
+@layer ui-merge-fixes {
+ html[data-demo="4"] body .org-overview :is(.overview-stat-strip,.overview-collaboration,.recent-update-list,.recent-update-list>li) {background:#fff!important;}
+ html[data-demo="4"] body .overview-application-notice>button.ghost {background:transparent!important;box-shadow:none!important;}
+ html[data-demo="4"] body .overview-application-notice>button.ghost:hover {background:#F7F7F9!important;}
+ @media(min-width:1000px) {html[data-demo="4"] body .shell>.main>#content.page-orgOverview {padding-inline:64px!important;}}
+}
+
+@layer ui-merge-fixes {html[data-demo="4"] body #content .recent-update-filter>summary:is(:hover,:focus,:active), html[data-demo="4"] body #content .recent-update-filter[open]>summary {background:#fff!important;}}
