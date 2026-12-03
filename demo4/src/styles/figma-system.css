@@ -627,3 +627,11 @@ html[data-demo="4"] body .organization-selection-item{display:flex;align-items:c
 .organization-selection-item>.lucide{width:16px;height:16px;flex-shrink:0;color:var(--text-secondary)}
 html[data-demo="4"] body .organization-selection-item:hover{background:var(--brand-soft);border-color:var(--border-accent)}
 .organization-selection .org-avatar-small img{width:100%;height:100%;object-fit:cover}
+
+.organization-id-value{padding-block:6px;color:var(--text-primary);font-size:13px;line-height:20px;overflow-wrap:anywhere;user-select:text}
+html[data-demo="4"] body .org-overview .profile-info .overview-organization-id{font-size:12px;line-height:20px;margin:4px 0;color:var(--text-secondary);overflow-wrap:anywhere;user-select:text}
+
+.organization-id-value,.overview-organization-id{display:flex;align-items:center;gap:6px}
+html[data-demo="4"] body button.organization-id-copy{display:inline-flex;align-items:center;justify-content:center;width:24px;min-width:24px;height:24px;min-height:24px;padding:4px;border:0;background:transparent;box-shadow:none;color:var(--text-secondary);flex-shrink:0}
+html[data-demo="4"] body button.organization-id-copy:hover{color:var(--brand-text);background:var(--brand-soft)}
+.organization-id-copy>.lucide{width:14px;height:14px}
