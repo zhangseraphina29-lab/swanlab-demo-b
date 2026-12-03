@@ -1,5 +1,5 @@
 html[data-demo="4"] .auth.auth-layout {width:min(1080px,calc(100% - 64px));max-width:none;min-height:650px;margin:clamp(32px,8vh,100px) auto;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border-subtle);border-radius:var(--radius-large);background:var(--bg-canvas);box-shadow:0 16px 64px rgb(0 0 0 / .04);}
-html[data-demo="4"] .auth-story {position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;border-radius:var(--radius-card);color:var(--text-primary);background:radial-gradient(ellipse at 25% 85%,color-mix(in srgb,var(--brand-display) 65%,transparent),transparent 65%),radial-gradient(ellipse at 90% 60%,color-mix(in srgb,var(--warning-bg) 75%,transparent),transparent 70%),var(--brand-soft);}
+html[data-demo="4"] .auth-story {position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;border-radius:var(--radius-card);color:var(--text-primary);background:radial-gradient(ellipse at 25% 85%,color-mix(in srgb,var(--brand-display) 28%,transparent),transparent 52%),radial-gradient(ellipse at 90% 60%,color-mix(in srgb,var(--warning-bg) 35%,transparent),transparent 55%),#FCFBFF;}
 html[data-demo="4"] .auth-story .brand {display:flex;align-items:center;gap:9px;margin:0;font-size:17px;font-weight:600;}
 html[data-demo="4"] .auth-story .brand img {width:26px;height:26px;object-fit:contain;}
 html[data-demo="4"] .auth-story-copy {margin-top:150px;}
@@ -52,3 +52,39 @@ html[data-demo="4"] .auth-story:has(.auth-particle-field) .auth-story-copy {marg
 html[data-demo="4"] .auth-story:has(.auth-particle-field) .auth-story-footer {margin-top:28px;}
 @media(max-height:720px) and (min-width:761px){html[data-demo="4"] .auth-particle-field{min-height:150px;max-height:220px;margin:16px 0;}html[data-demo="4"] .auth-story:has(.auth-particle-field){padding-block:28px;}}
 @media(max-width:760px){html[data-demo="4"] .auth-particle-field{flex:none;height:220px;min-height:180px;max-height:260px;margin:16px 0 24px;}}
+
+/* Additional login choices preserve the existing story, form and animation. */
+html[data-demo="4"] .auth-additional-methods {margin-top:24px;}
+html[data-demo="4"] .auth-method-divider {display:flex;align-items:center;gap:12px;color:var(--text-secondary);font-size:12px;margin-bottom:16px;}
+html[data-demo="4"] .auth-method-divider::before,html[data-demo="4"] .auth-method-divider::after {content:"";height:.5px;background:var(--border-subtle);flex:1;}
+html[data-demo="4"] .auth-social-methods {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+html[data-demo="4"] .auth-method-button {display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px;font-size:12px;white-space:nowrap;border:.5px solid var(--border-control);border-radius:4px;background:var(--bg-canvas);color:var(--text-primary);}
+html[data-demo="4"] .auth-method-button :is(svg,.figma-icon) {width:16px;height:16px;flex:none;}
+html[data-demo="4"] .auth-gitcode-mark {font-size:18px;line-height:16px;color:#C92348;font-weight:700;font-style:italic;}
+html[data-demo="4"] .auth-alternate-methods {display:flex;justify-content:center;gap:24px;margin-top:12px;}
+html[data-demo="4"] .auth-method-link {padding:4px 0;min-height:28px;font-size:12px;color:var(--brand-text);background:transparent;border:0;box-shadow:none;}
+html[data-demo="4"] .auth-method-link:hover {background:transparent;color:var(--text-primary);}
+html[data-demo="4"] .auth-phone-row {display:flex;gap:8px;margin-top:8px;}
+html[data-demo="4"] .auth-phone-row select {width:90px;flex:none;}
+html[data-demo="4"] .auth-phone-row input {min-width:0;flex:1;}
+html[data-demo="4"] .auth-code-row {display:flex;align-items:flex-end;gap:12px;margin-bottom:16px;}
+html[data-demo="4"] .auth-code-row .field {margin:0;flex:1;min-width:0;}
+html[data-demo="4"] .auth-code-row>button {flex:none;min-height:34px;}
+html[data-demo="4"] .auth-login-notice {font-size:12px;color:var(--text-secondary);}
+html[data-demo="4"] #supplemental-login-error {color:var(--danger-text,#b42318);}
+@media(max-width:380px){html[data-demo="4"] .auth-social-methods {grid-template-columns:1fr;}}
+
+/* Keep all supplemental methods the same size as the existing primary login. */
+@layer ui-merge-fixes {
+ html[data-demo="4"] .auth-social-methods,html[data-demo="4"] .auth-alternate-methods {display:grid!important;grid-template-columns:1fr!important;gap:12px!important;}
+ html[data-demo="4"] .auth-additional-methods :is(.auth-method-button,.auth-method-link) {display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;height:40px!important;min-height:40px!important;padding:6px 12px!important;font-size:14px!important;line-height:20px;border-style:solid!important;border-color:var(--border-control)!important;border-radius:4px;background:var(--bg-canvas)!important;color:var(--text-primary)!important;gap:8px;}
+ html[data-demo="4"] .auth-additional-methods :is(.auth-method-button,.auth-method-link):hover {background:#F7F7F9!important;}
+}
+
+@layer ui-merge-fixes {
+ html[data-demo="4"] .auth-additional-methods .auth-provider-logo {width:18px;height:18px;flex:none;}
+ html[data-demo="4"] .auth-additional-methods .auth-method-link[data-method="password"],
+ html[data-demo="4"] .auth-additional-methods .auth-method-link[data-method="password"]:is(:hover,:focus,:active) {color:var(--brand-text)!important;border-style:none!important;background:transparent!important;box-shadow:none!important;}
+}
+
+@layer ui-merge-fixes {html[data-demo="4"] .auth-additional-methods .auth-method-link[data-method="password"] {font-size:12px!important;}}

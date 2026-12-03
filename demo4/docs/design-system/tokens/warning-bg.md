@@ -31,5 +31,5 @@
 - [src/styles/lucide-theme.css:6](../../../src/styles/lucide-theme.css)：`--d4-warning-bg: var(--warning-bg)`
 - [src/styles/lucide-theme.css:6](../../../src/styles/lucide-theme.css)：`--d4-warning-border: color-mix(in oklch,var(--warning-text) 18%,var(--warning-bg))`
 - [src/styles/lucide-theme.css:19](../../../src/styles/lucide-theme.css)：`background: var(--warning-bg)`
-- [src/styles/auth.css:2](../../../src/styles/auth.css)：`background: radial-gradient(ellipse at 25% 85%,color-mix(in srgb,var(--brand-display) 65%,transparent),transparent 65%),radial-gradient(ellipse at 90% 60%,color-mix(in srgb,var(--warning-bg) 75%,transparent),transparent 70%),var(--brand-soft)`
+- [src/styles/auth.css:2](../../../src/styles/auth.css)：`background: radial-gradient(ellipse at 25% 85%,color-mix(in srgb,var(--brand-display) 28%,transparent),transparent 52%),radial-gradient(ellipse at 90% 60%,color-mix(in srgb,var(--warning-bg) 35%,transparent),transparent 55%),#FCFBFF`
 <!-- generated:end -->

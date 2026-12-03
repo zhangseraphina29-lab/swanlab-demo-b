@@ -38,6 +38,7 @@
 - [package.json](../../../package.json)
 - [src/App.jsx](../../../src/App.jsx)
 - [src/api-key-binding.js](../../../src/api-key-binding.js)
+- [src/auth-login-methods.js](../../../src/auth-login-methods.js)
 - [src/auth-motion.js](../../../src/auth-motion.js)
 - [src/auth-particles.js](../../../src/auth-particles.js)
 - [src/avatar.js](../../../src/avatar.js)
