@@ -1,5 +1,7 @@
 # 字体与文字样式 · Typography
 
+2026-12-03 重新核对 Figma 属性：页面标题为苹方 22px/31px，卡片标题为苹方 Semibold 16px/22px，说明为 Regular 14px/20px、#61688D，覆盖此前估测实现。
+
 [返回总目录](../README.md) · [规则来源与取舍](../reference/rule-sources.md)
 
 ## 已确定规则

@@ -5,6 +5,8 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--danger-900`](../tokens/danger-900.md) | 2 |
+| [`--danger-action`](../tokens/danger-action.md) | 4 |
 | [`--danger-action-text`](../tokens/danger-action-text.md) | 2 |
 | [`--danger-active`](../tokens/danger-active.md) | 4 |
 | [`--danger-bg`](../tokens/danger-bg.md) | 4 |
@@ -29,8 +31,8 @@
 | [`--info-900`](../tokens/info-900.md) | 2 |
 | [`--info-bg`](../tokens/info-bg.md) | 4 |
 | [`--info-text`](../tokens/info-text.md) | 4 |
-| [`--ink`](../tokens/ink.md) | 11 |
-| [`--muted`](../tokens/muted.md) | 11 |
+| [`--ink`](../tokens/ink.md) | 12 |
+| [`--muted`](../tokens/muted.md) | 12 |
 | [`--neutral-100`](../tokens/neutral-100.md) | 2 |
 | [`--neutral-200`](../tokens/neutral-200.md) | 2 |
 | [`--neutral-300`](../tokens/neutral-300.md) | 2 |
@@ -63,6 +65,4 @@
 | [`--sb-color-raw-border`](../tokens/sb-color-raw-border.md) | 2 |
 | [`--sb-color-raw-canvas`](../tokens/sb-color-raw-canvas.md) | 2 |
 | [`--sb-color-raw-control-border`](../tokens/sb-color-raw-control-border.md) | 2 |
-| [`--sb-color-raw-focus`](../tokens/sb-color-raw-focus.md) | 2 |
-| [`--sb-color-raw-green`](../tokens/sb-color-raw-green.md) | 3 |
 <!-- generated:end -->

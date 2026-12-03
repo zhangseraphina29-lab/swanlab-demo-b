@@ -5,6 +5,8 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--sb-color-raw-focus`](../tokens/sb-color-raw-focus.md) | 2 |
+| [`--sb-color-raw-green`](../tokens/sb-color-raw-green.md) | 3 |
 | [`--sb-color-raw-ink`](../tokens/sb-color-raw-ink.md) | 2 |
 | [`--sb-color-raw-input`](../tokens/sb-color-raw-input.md) | 2 |
 | [`--sb-color-raw-muted`](../tokens/sb-color-raw-muted.md) | 2 |
@@ -17,7 +19,7 @@
 | [`--sb-color-surface-panel`](../tokens/sb-color-surface-panel.md) | 1 |
 | [`--sb-color-text-muted`](../tokens/sb-color-text-muted.md) | 1 |
 | [`--sb-color-text-primary`](../tokens/sb-color-text-primary.md) | 1 |
-| [`--sb-font-body`](../tokens/sb-font-body.md) | 1 |
+| [`--sb-font-body`](../tokens/sb-font-body.md) | 2 |
 | [`--sb-font-heading`](../tokens/sb-font-heading.md) | 1 |
 | [`--sb-font-mono`](../tokens/sb-font-mono.md) | 1 |
 | [`--sb-layout-rail`](../tokens/sb-layout-rail.md) | 1 |
@@ -62,7 +64,5 @@
 | [`--selection-bg`](../tokens/selection-bg.md) | 1 |
 | [`--sidebar`](../tokens/sidebar.md) | 5 |
 | [`--sidebar-width`](../tokens/sidebar-width.md) | 5 |
-| [`--soft`](../tokens/soft.md) | 9 |
-| [`--success-100`](../tokens/success-100.md) | 2 |
-| [`--success-200`](../tokens/success-200.md) | 2 |
+| [`--soft`](../tokens/soft.md) | 10 |
 <!-- generated:end -->

@@ -19,6 +19,8 @@
   - 值：`#131413`
 - [src/styles/lucide-theme.css:3](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
   - 值：`var(--bg-canvas)`
+- [src/styles/figma-ui-new.css:10](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#FCFCFD`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

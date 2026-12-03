@@ -21,7 +21,8 @@
 12. [src/styles/pricing.css](../../../src/styles/pricing.css)
 13. [src/styles/organization-overview.css](../../../src/styles/organization-overview.css)
 14. [src/styles/fireworks-theme.css](../../../src/styles/fireworks-theme.css)
-15. [src/styles/index.css](../../../src/styles/index.css)
+15. [src/styles/figma-ui-new.css](../../../src/styles/figma-ui-new.css)
+16. [src/styles/index.css](../../../src/styles/index.css)
 
 ## 实现文件
 

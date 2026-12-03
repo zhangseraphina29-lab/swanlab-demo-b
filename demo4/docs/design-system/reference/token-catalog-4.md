@@ -5,6 +5,8 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--success-100`](../tokens/success-100.md) | 2 |
+| [`--success-200`](../tokens/success-200.md) | 2 |
 | [`--success-300`](../tokens/success-300.md) | 2 |
 | [`--success-400`](../tokens/success-400.md) | 2 |
 | [`--success-50`](../tokens/success-50.md) | 2 |
@@ -15,11 +17,12 @@
 | [`--success-900`](../tokens/success-900.md) | 2 |
 | [`--success-bg`](../tokens/success-bg.md) | 4 |
 | [`--success-text`](../tokens/success-text.md) | 4 |
-| [`--surface`](../tokens/surface.md) | 11 |
+| [`--surface`](../tokens/surface.md) | 12 |
 | [`--text-disabled`](../tokens/text-disabled.md) | 4 |
 | [`--text-muted`](../tokens/text-muted.md) | 2 |
-| [`--text-primary`](../tokens/text-primary.md) | 4 |
-| [`--text-secondary`](../tokens/text-secondary.md) | 4 |
+| [`--text-primary`](../tokens/text-primary.md) | 5 |
+| [`--text-secondary`](../tokens/text-secondary.md) | 5 |
+| [`--text-tertiary`](../tokens/text-tertiary.md) | 1 |
 | [`--toolbar-height`](../tokens/toolbar-height.md) | 5 |
 | [`--upgrade-shadow`](../tokens/upgrade-shadow.md) | 5 |
 | [`--upgrade-surface`](../tokens/upgrade-surface.md) | 5 |

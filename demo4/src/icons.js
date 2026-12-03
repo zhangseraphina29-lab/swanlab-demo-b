@@ -1,5 +1,7 @@
 // QingIcon 2.0.8 · https://qingicon.com · locally bundled line SVGs
 export const iconNodes = {
+  "adminDashboard": '<path d="M8 21v-3.8A8 8 0 1 1 19 9.8l2 3.2-3 1.2V18h-4v3H8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.3V6.4m0 5.2v1.1M6.8 9h1.1m5.2 0h1.1M7.9 6.4l.8.8m3.6 3.6.8.8m-5.2 0 .8-.8m3.6-3.6.8-.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+
   "manageProject": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 9.75V4H4v16h5.75M4 12h6.145M10 8H8m.57 8H8m8.745-3.5v.944m0 0a3.306 3.306 0 0 0 0 6.612m0-6.612a3.306 3.306 0 0 1 0 6.612m0 0V21m3.006-7.258-.667.667m-4.675 4.675-.668.668M21 16.745h-.944m-6.612 0H12.5m7.258 3.007-.668-.668m-4.674-4.675-.668-.668\" data-role=\"stroke\"/></g>",
   "book": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v15m0 0s1.889-1 4.25-1 4.25 1 4.25 1V5s-1.889-1-4.25-1S12 5 12 5s-1.889-1-4.25-1S3.5 5 3.5 5v15s1.889-1 4.25-1S12 20 12 20\" data-role=\"stroke\"/></g>",
   "refresh": '<path d="M20 7v5h-5M4 17v-5h5M6.1 6.1A8 8 0 0 1 19.5 9M4.5 15a8 8 0 0 0 13.4 2.9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
