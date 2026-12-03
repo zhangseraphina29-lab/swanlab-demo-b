@@ -23,8 +23,8 @@
   - 值：`var(--neutral-100)`
 - [src/styles/fireworks-neutral-tokens.css:93](../../../src/styles/fireworks-neutral-tokens.css) · 条件：`html[data-palette="neutral-purple"][data-theme="dark"]`
   - 值：`var(--neutral-800)`
-- [src/styles/fireworks-theme.css:20](../../../src/styles/fireworks-theme.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
-  - 值：`#F7F7F7`
+- [src/styles/figma-system.css:3](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#fcfcfd`
 - [src/styles/figma-ui-new.css:4](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
   - 值：`#F6F6F9`
 

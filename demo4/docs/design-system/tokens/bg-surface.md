@@ -18,5 +18,7 @@
 
 ## 直接引用示例（最多六处）
 
-当前已导入的 CSS 中未发现 var() 直接引用；不能仅凭声明认定组件正在使用。
+- [src/styles/figma-system.css:315](../../../src/styles/figma-system.css)：`background: var(--bg-surface)`
+- [src/styles/figma-system.css:325](../../../src/styles/figma-system.css)：`border: 2px solid var(--bg-surface,#fff)`
+- [src/styles/figma-system.css:328](../../../src/styles/figma-system.css)：`background: var(--bg-surface,#fff)`
 <!-- generated:end -->

@@ -1,10 +1,13 @@
 // QingIcon 2.0.8 · https://qingicon.com · locally bundled line SVGs
 export const iconNodes = {
   "adminDashboard": '<path d="M8 21v-3.8A8 8 0 1 1 19 9.8l2 3.2-3 1.2V18h-4v3H8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.3V6.4m0 5.2v1.1M6.8 9h1.1m5.2 0h1.1M7.9 6.4l.8.8m3.6 3.6.8.8m-5.2 0 .8-.8m3.6-3.6.8-.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-
   "manageProject": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 9.75V4H4v16h5.75M4 12h6.145M10 8H8m.57 8H8m8.745-3.5v.944m0 0a3.306 3.306 0 0 0 0 6.612m0-6.612a3.306 3.306 0 0 1 0 6.612m0 0V21m3.006-7.258-.667.667m-4.675 4.675-.668.668M21 16.745h-.944m-6.612 0H12.5m7.258 3.007-.668-.668m-4.674-4.675-.668-.668\" data-role=\"stroke\"/></g>",
-  "book": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v15m0 0s1.889-1 4.25-1 4.25 1 4.25 1V5s-1.889-1-4.25-1S12 5 12 5s-1.889-1-4.25-1S3.5 5 3.5 5v15s1.889-1 4.25-1S12 20 12 20\" data-role=\"stroke\"/></g>",
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6.2 6.2A19 19 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5.8-1.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 3H5a2 2 0 0 0-2 2v11"/>',
   "refresh": '<path d="M20 7v5h-5M4 17v-5h5M6.1 6.1A8 8 0 0 1 19.5 9M4.5 15a8 8 0 0 0 13.4 2.9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+  "book": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v15m0 0s1.889-1 4.25-1 4.25 1 4.25 1V5s-1.889-1-4.25-1S12 5 12 5s-1.889-1-4.25-1S3.5 5 3.5 5v15s1.889-1 4.25-1S12 20 12 20\" data-role=\"stroke\"/></g>",
   "bolt": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m21 10-8-1V1.5L3 14l8 1v7.5z\" data-role=\"stroke\"/></g>",
   "github": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m7 7-5 5 5 5M17 7l5 5-5 5M14.5 3l-5 18\" data-role=\"stroke\"/></g>",
   "sun": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2v1.5m0 17V22m7.073-17.075-1.061 1.061M5.99 18.006l-1.06 1.061M22 11.997h-1.5m-17 0H2m17.075 7.072-1.06-1.06M5.994 5.986l-1.061-1.06M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0\" data-role=\"stroke\"/></g>",
@@ -18,7 +21,7 @@ export const iconNodes = {
   "chart": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m20 8-5.1 3.96-3-2.8L8 12M4 4v16h17\" data-role=\"stroke\"/></g>",
   "settings": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 12h-9m-3 0H4m9 6.5H4m9-13H4m16 0h-4m4 13h-4m0-15v4m0 9v4M8 10v4\" data-role=\"stroke\"/></g>",
   "clock": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 7v5l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0\" data-role=\"stroke\"/></g>",
-  "search": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18.83 18.83 21 21m-2-10a8 8 0 1 1-16 0 8 8 0 0 1 16 0\" data-role=\"stroke\"/></g>",
+  "search": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16.658 16.658 21 21m-2-10a8 8 0 1 1-16 0 8 8 0 0 1 16 0\" data-role=\"stroke\"/></g>",
   "plus": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 6v6m0 0v6m0-6H6m6 0h6\" data-role=\"stroke\"/></g>",
   "list": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 12H9m11 7H9M20 5H9M4.5 5h.01m-.01 7h.01m-.01 7h.01m.24-14a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m0 7a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m0 7a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0\" data-role=\"stroke\"/></g>",
   "arrow": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 12h18m-7 7 7-7-7-7\" data-role=\"stroke\"/></g>",
@@ -34,8 +37,7 @@ export const iconNodes = {
   "edit": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m17.33 12.33-5.658-5.658m4.07-4.072L21.4 8.257 9.157 20.5H3.5v-5.657z\" data-role=\"stroke\"/></g>",
   "building": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2 20h20M4 20V6l9-3v17V7l7 3v10\" data-role=\"stroke\"/></g>",
   "trash": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m16 7-1-4H9L8 7M3 7h18m-2 0-1.5 13.5h-11L5 7\" data-role=\"stroke\"/></g>",
-  "pin": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m8.172 15.328-4.243 4.243M14.535 1.893l7.071 7.071-4.95 3.536-3.535 7.778-9.9-9.9L11 6.844z\" data-role=\"stroke\"/></g>",
-  "pinOff": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m8.172 15.328-4.243 4.243m7.695-13.602 2.911-4.076 7.071 7.071-4.075 2.912M8.14 8.143l-4.92 2.236 9.9 9.9 2.236-4.92M20 20 4 4\" data-role=\"stroke\"/></g>",
+  "pin": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 16.5v5m-6-18h12l-1 6 3 7H4l3-7z\" data-role=\"stroke\"/></g>",
   "move": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 13h6m-3 3 3-3-3-3M3.5 4v16h17V6H12L9.5 4z\" data-role=\"stroke\"/></g>",
   "billing": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3.5 9.5h17M8 14.5h4m-8.5-10h17v15h-17z\" data-role=\"stroke\"/></g>",
   "community": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 4h6v16H4zm10 0h6v6h-6zm0 10h6v6h-6z\" data-role=\"stroke\"/></g>",
@@ -46,9 +48,8 @@ export const iconNodes = {
   "arrowUpRight": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5h10v10m0-10L5 19\" data-role=\"stroke\"/></g>",
   "sidebar": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 4h6v16H4zm10 0h6v6h-6zm0 10h6v6h-6z\" data-role=\"stroke\"/></g>"
 };
-export const iconNames = {
-  "manageProject": "server-settings",
-  "book": "book-open-2",
+export const iconNames = { bell: "bell", eye: "eye", eyeOff: "eye-off", copy: "copy",
+  "book": "book-open",
   "bolt": "lightning",
   "github": "code",
   "sun": "sun",
@@ -62,7 +63,7 @@ export const iconNames = {
   "chart": "chart-line-up",
   "settings": "settings",
   "clock": "clock",
-  "search": "search-2",
+  "search": "search",
   "plus": "char-plus",
   "list": "list-unordered",
   "arrow": "arrow-right",
@@ -78,8 +79,7 @@ export const iconNames = {
   "edit": "pencil",
   "building": "building",
   "trash": "delete-trash",
-  "pin": "pushpin-diagonal",
-  "pinOff": "pushpin-diagonal-off",
+  "pin": "pushpin",
   "move": "folder-arrow-right",
   "billing": "credit-card",
   "community": "layout-panel-left",
@@ -90,3 +90,120 @@ export const iconNames = {
   "arrowUpRight": "arrow-up-right",
   "sidebar": "layout-panel-left"
 };
+
+// Exported from Figma nodes 858:1420 and 858:240
+export const figmaIcons = {
+  "cards": {"file": "01dd9.svg", "width": 72.916875, "height": 72.916875},
+  "chevron": {
+    "file": "2ea81.svg",
+    "width": 35.4166,
+    "height": 64.5834
+  },
+  "search": {
+    "file": "21d18.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "globe": {
+    "file": "e3240.svg",
+    "width": 81.25,
+    "height": 81.25
+  },
+  "book": {
+    "file": "706d7.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "bolt": {
+    "file": "ae79d.svg",
+    "width": 81.25,
+    "height": 93.7506
+  },
+  "github": {
+    "file": "b53e3.svg",
+    "width": 89.5831,
+    "height": 81.2519
+  },
+  "grid": {
+    "file": "19df3.svg",
+    "width": 72.9167,
+    "height": 72.9167
+  },
+  "settings": {
+    "file": "0deca.svg",
+    "width": 72.9167,
+    "height": 77.0833
+  },
+  "trash": {
+    "file": "d4f89.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "sidebar": {
+    "file": "92c89.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "list": {
+    "file": "4a435.svg",
+    "width": 71.875,
+    "height": 66.6669
+  },
+  "plus": {
+    "file": "3a544.svg",
+    "width": 56.25,
+    "height": 56.25
+  },
+  "more": {
+    "file": "1c992.svg",
+    "width": 73.8093,
+    "height": 11.3095
+  },
+  "flask": {
+    "file": "3e2b1.svg",
+    "width": 79.6914,
+    "height": 77.0836
+  },
+  "check": {
+    "file": "4ca6b.svg",
+    "width": 64.5831,
+    "height": 43.75
+  },
+  "users": {
+    "file": "a4847.svg",
+    "width": 82.6367,
+    "height": 78.4722
+  },
+  "project": {
+    "file": "0a999.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "arrowUpRight": {
+    "file": "74730.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "edit": {
+    "file": "a33b7.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "arrow": {
+    "file": "54dc1.svg",
+    "width": 100.0,
+    "height": 100.0
+  },
+  "userPlus": {
+    "file": "eb438.svg",
+    "width": 100.0,
+    "height": 100.0
+  }
+};
+export function renderIcon(name) {
+ const asset=figmaIcons[name];
+ const classes=`lucide lucide-${iconNames[name]||iconNames.project}`;
+ const assetUrl=asset?new URL(`assets/figma-858/${asset.file}`,typeof document==='undefined'?'http://localhost/':document.baseURI).href:'';
+ if(asset)return `<span class="${classes} figma-icon" aria-hidden="true" style="--figma-icon-url:url(${assetUrl});--figma-icon-size:${asset.width}% ${asset.height}%"></span>`;
+ return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconNodes[name]||iconNodes.project}</svg>`;
+}

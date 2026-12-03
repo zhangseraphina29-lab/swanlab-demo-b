@@ -29,8 +29,12 @@
   - 值：`var(--magenta-200)`
 - [src/styles/lucide-theme.css:62](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"][data-theme="dark"][data-palette="magenta"]`
   - 值：`var(--magenta-600)`
-- [src/styles/fireworks-theme.css:30](../../../src/styles/fireworks-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
-  - 值：`#443998`
+- [src/styles/figma-system.css:7](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#5141bd`
+- [src/styles/figma-system.css:343](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
+  - 值：`#493ab0`
+- [src/styles/figma-system.css:574](../../../src/styles/figma-system.css) · 条件：`@layer pr3-interactions → html[data-demo="4"] body :is(button.primary,[data-d4-button="primary"])`
+  - 值：`var(--neutral-800)`
 - [src/styles/figma-ui-new.css:7](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
   - 值：`#493AB0`
 - [src/styles/figma-ui-new.css:183](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"] body`
@@ -45,5 +49,5 @@
 - [src/styles/pricing.css:8](../../../src/styles/pricing.css)：`background: var(--action-hover)`
 - [src/styles/fireworks-theme.css:8](../../../src/styles/fireworks-theme.css)：`background: var(--action-hover)`
 - [src/styles/fireworks-theme.css:10](../../../src/styles/fireworks-theme.css)：`background: var(--action-hover)`
-- [src/styles/fireworks-theme.css:236](../../../src/styles/fireworks-theme.css)：`background: var(--action-hover)`
+- [src/styles/figma-system.css:18](../../../src/styles/figma-system.css)：`background: var(--action-hover)`
 <!-- generated:end -->

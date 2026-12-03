@@ -52,3 +52,15 @@ test('new user returns to onboarding with saved application, reopening shows sub
  assert.equal(s.registration.step,'organizations');assert.equal(J.applicantApplications(s).length,1);
  J.startJoinFlow(s);assert.equal(s.registration.step,'join');assert.equal(s.registration.joinSubmitted,true);
 });
+
+test('demo applications seed once, remain reviewed, and stay absent in empty preview',()=>{
+ const s=setup();J.ensureDemoApplications(s);const org=M.currentOrg(s);
+ assert.equal(org.joinApplications.filter(a=>a.status==='pending').length,2);
+ const application=org.joinApplications[0];s.user=org.owner;
+ J.reviewApplication(s,application.id,'approved');J.ensureDemoApplications(s);
+ assert.equal(org.joinApplications.length,2);
+ assert.equal(org.joinApplications.filter(a=>a.status==='pending').length,1);
+ assert.ok(org.members.some(m=>m.email===application.email));
+ const empty=setup();empty.previewDataMode='empty';J.ensureDemoApplications(empty);
+ assert.ok(empty.orgs.every(org=>!org.joinApplications?.length));
+});

@@ -5,6 +5,8 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--danger-700`](../tokens/danger-700.md) | 2 |
+| [`--danger-800`](../tokens/danger-800.md) | 2 |
 | [`--danger-900`](../tokens/danger-900.md) | 2 |
 | [`--danger-action`](../tokens/danger-action.md) | 4 |
 | [`--danger-action-text`](../tokens/danger-action-text.md) | 2 |
@@ -13,12 +15,11 @@
 | [`--danger-hover`](../tokens/danger-hover.md) | 4 |
 | [`--danger-text`](../tokens/danger-text.md) | 4 |
 | [`--disabled-text`](../tokens/disabled-text.md) | 6 |
+| [`--figma-card-shadow`](../tokens/figma-card-shadow.md) | 2 |
 | [`--floating-shadow`](../tokens/floating-shadow.md) | 6 |
 | [`--focus`](../tokens/focus.md) | 9 |
-| [`--focus-ring`](../tokens/focus-ring.md) | 8 |
+| [`--focus-ring`](../tokens/focus-ring.md) | 7 |
 | [`--green`](../tokens/green.md) | 8 |
-| [`--hover-bg`](../tokens/hover-bg.md) | 1 |
-| [`--hover-fg`](../tokens/hover-fg.md) | 1 |
 | [`--info-100`](../tokens/info-100.md) | 2 |
 | [`--info-200`](../tokens/info-200.md) | 2 |
 | [`--info-300`](../tokens/info-300.md) | 2 |
@@ -31,8 +32,10 @@
 | [`--info-900`](../tokens/info-900.md) | 2 |
 | [`--info-bg`](../tokens/info-bg.md) | 4 |
 | [`--info-text`](../tokens/info-text.md) | 4 |
-| [`--ink`](../tokens/ink.md) | 12 |
-| [`--muted`](../tokens/muted.md) | 12 |
+| [`--ink`](../tokens/ink.md) | 13 |
+| [`--interaction-hover`](../tokens/interaction-hover.md) | 2 |
+| [`--interaction-selected`](../tokens/interaction-selected.md) | 2 |
+| [`--muted`](../tokens/muted.md) | 13 |
 | [`--neutral-100`](../tokens/neutral-100.md) | 2 |
 | [`--neutral-200`](../tokens/neutral-200.md) | 2 |
 | [`--neutral-300`](../tokens/neutral-300.md) | 2 |
@@ -47,22 +50,19 @@
 | [`--particle-guide`](../tokens/particle-guide.md) | 1 |
 | [`--project-main-width`](../tokens/project-main-width.md) | 1 |
 | [`--radius-2xs`](../tokens/radius-2xs.md) | 1 |
-| [`--radius-card`](../tokens/radius-card.md) | 1 |
-| [`--radius-control`](../tokens/radius-control.md) | 1 |
-| [`--radius-dialog`](../tokens/radius-dialog.md) | 1 |
-| [`--radius-input`](../tokens/radius-input.md) | 1 |
+| [`--radius-card`](../tokens/radius-card.md) | 2 |
+| [`--radius-control`](../tokens/radius-control.md) | 2 |
+| [`--radius-dialog`](../tokens/radius-dialog.md) | 2 |
+| [`--radius-input`](../tokens/radius-input.md) | 2 |
 | [`--radius-large`](../tokens/radius-large.md) | 1 |
 | [`--radius-sm`](../tokens/radius-sm.md) | 1 |
-| [`--radius-surface`](../tokens/radius-surface.md) | 1 |
+| [`--radius-surface`](../tokens/radius-surface.md) | 2 |
 | [`--radius-xs`](../tokens/radius-xs.md) | 1 |
 | [`--rail`](../tokens/rail.md) | 6 |
 | [`--red`](../tokens/red.md) | 6 |
+| [`--sb-background`](../tokens/sb-background.md) | 1 |
+| [`--sb-border`](../tokens/sb-border.md) | 1 |
+| [`--sb-brand`](../tokens/sb-brand.md) | 1 |
 | [`--sb-color-action-primary`](../tokens/sb-color-action-primary.md) | 2 |
 | [`--sb-color-action-text`](../tokens/sb-color-action-text.md) | 2 |
-| [`--sb-color-proposed-danger`](../tokens/sb-color-proposed-danger.md) | 2 |
-| [`--sb-color-proposed-focus-strong`](../tokens/sb-color-proposed-focus-strong.md) | 3 |
-| [`--sb-color-proposed-warning`](../tokens/sb-color-proposed-warning.md) | 2 |
-| [`--sb-color-raw-border`](../tokens/sb-color-raw-border.md) | 2 |
-| [`--sb-color-raw-canvas`](../tokens/sb-color-raw-canvas.md) | 2 |
-| [`--sb-color-raw-control-border`](../tokens/sb-color-raw-control-border.md) | 2 |
 <!-- generated:end -->

@@ -27,4 +27,5 @@
 - [src/styles/demo4-ui.css:96](../../../src/styles/demo4-ui.css)：`box-shadow: var(--d4-shadow)`
 - [src/styles/demo4-ui.css:97](../../../src/styles/demo4-ui.css)：`box-shadow: var(--d4-shadow)`
 - [src/styles/demo4-ui.css:147](../../../src/styles/demo4-ui.css)：`box-shadow: var(--d4-shadow)`
+- [src/styles/figma-system.css:273](../../../src/styles/figma-system.css)：`--figma-card-shadow: var(--d4-shadow)`
 <!-- generated:end -->

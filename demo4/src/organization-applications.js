@@ -1,4 +1,4 @@
-import {currentOrg,isManager,countMemberSlots,rememberAccount,upgradePrototypeState,member} from './model.js';
+import {currentOrg,isManager,countMemberSlots,memberLimit,rememberAccount,upgradePrototypeState,member} from './model.js';
 
 export function submitApplication(state,organization,reason=''){
  const applicant=state.registration;
@@ -9,7 +9,7 @@ export function submitApplication(state,organization,reason=''){
  if(!org)throw Error('未找到组织，请确认组织 ID');
  const email=applicant.email.trim().toLowerCase();
  const member=org.members.find(m=>m.email.toLowerCase()===email);
- if(member)throw Error(member.status==='active'?'你已经是该组织成员':'当前账号在此组织已禁用，请联系管理员');
+ if(member)throw Error(member.status==='active'?'你已经是该组织成员':'当前账号在此组织已冻结，请联系管理员');
  if(reason.trim().length>500)throw Error('申请说明最多 500 字符');
  org.joinApplications??=[];
  if(org.joinApplications.some(a=>a.email===email))throw Error('你已申请过该组织，不能重复申请。请查看申请状态或联系组织管理员。');
@@ -25,9 +25,9 @@ export function reviewApplication(state,id,decision){
  if(!application||application.status!=='pending')throw Error('该申请已处理或不存在');
  if(decision==='approved'){
   let member=org.members.find(m=>m.email.toLowerCase()===application.email);
-  if(member?.status==='disabled')throw Error('该账号已禁用，请先处理成员状态');
+  if(member?.status==='disabled')throw Error('该账号已冻结，请先处理成员状态');
   const pending=org.invites.filter(i=>i.email.toLowerCase()===application.email&&i.status==='pending');
-  if(member?.status!=='active'&&!org.paid&&countMemberSlots(org)>=10&&!pending.length)throw Error('组织成员名额已满，请释放名额或升级后再通过');
+  if(member?.status!=='active'&&countMemberSlots(org)>=memberLimit(org,state.deploymentMode)&&!pending.length)throw Error('组织成员名额已满，请释放名额或升级后再通过');
   if(!member){
    const existing=state.orgs.flatMap(o=>o.members).find(m=>m.email.toLowerCase()===application.email);
    member={id:existing?.id||'account:'+application.email,name:application.name,email:application.email,role:'贡献者',status:'active',joinedAt:org.members.length,joinedAtTime:new Date().toISOString()};
@@ -66,4 +66,17 @@ export function leaveJoinFlow(state){
  const target=state.registration?.returnTo;
  if(target){state.orgId=target.orgId;state.page=target.page;state.registration=null;}
  else if(state.registration)state.registration.step='organizations';
+}
+
+// Add these demo requests once; reviewing them must not recreate pending requests.
+export function ensureDemoApplications(state){
+ if(state.previewDataMode==='empty')return;
+ for(const org of state.orgs){
+  if(org.demoApplicationsVersion===1)continue;
+  org.joinApplications??=[];
+  for(const [index,name,email,reason] of [[1,'沈清','shenqing@example.com','希望加入组织参与模型评测'],[2,'顾言','guyan@example.com','申请参与项目协作']]){
+   if(!org.joinApplications.some(a=>a.email===email)&&!org.members.some(m=>m.email===email))org.joinApplications.push({id:org.id+'-demo-application-'+index,name,email,reason,status:'pending',createdAt:new Date(Date.parse(state.now||'2026-12-02T09:00:00Z')-index*3600000).toISOString()});
+  }
+  org.demoApplicationsVersion=1;
+ }
 }

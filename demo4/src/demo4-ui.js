@@ -1,14 +1,14 @@
-import {iconNodes} from './icons.js';
+import {renderIcon} from './icons.js';
 // Component decoration only. Routes, forms, permissions and handlers remain in the deployed baseline.
 document.documentElement.dataset.sidebarMode=localStorage.getItem('swanlab-demo4-sidebar-mode')||'hover';
 const protectedNav='.topbar,.onboarding-header,#org-menu,#account-menu';
-const special='.pricing-dialog,.sidebar,.settings-nav,.tabs,.segments,.single-select-menu,.scope-options,.project-card-actions,.admin-project-actions,#member-actions,.command-dialog';
+const special='.recent-update-list,.overview-stat-strip,.overview-collaboration,.pricing-dialog,.sidebar,.settings-nav,.tabs,.segments,.single-select-menu,.scope-options,.project-card-actions,.admin-project-actions,#member-actions,.command-dialog';
 function decorate(root=document){
  for(const el of root.querySelectorAll?.('.header-resources [title],#account-trigger')||[]){if(!el.dataset.d4Tooltip){el.dataset.d4Tooltip=el.getAttribute('title')||el.getAttribute('aria-label')||'';el.removeAttribute('title');}}
  for(const bottom of root.querySelectorAll?.('.sidebar .sidebottom')||[]){
   if(bottom.querySelector('.sidebar-mode-control'))continue;
   const control=document.createElement('div');control.className='sidebar-mode-control';
-  control.innerHTML=`<button type="button" class="sidebar-mode-trigger" aria-label="侧边栏显示方式" aria-haspopup="menu" aria-expanded="false"><svg class="qingicon" viewBox="0 0 24 24" fill="none" aria-hidden="true">${iconNodes.sidebar}</svg><span>侧边栏显示</span></button><div class="sidebar-mode-menu" popover="auto" role="menu">${[['expanded','展开'],['collapsed','收起'],['hover','hover时展开']].map(([v,t])=>`<button type="button" role="menuitemradio" data-mode="${v}">${t}<span><svg class="qingicon" viewBox="0 0 24 24" fill="none" aria-hidden="true">${iconNodes.check}</svg></span></button>`).join('')}</div>`;
+  control.innerHTML=`<button type="button" class="sidebar-mode-trigger" aria-label="侧边栏显示方式" aria-haspopup="menu" aria-expanded="false">${renderIcon('sidebar')}<span>侧边栏显示</span></button><div class="sidebar-mode-menu" popover="auto" role="menu">${[['expanded','展开'],['collapsed','收起'],['hover','hover时展开']].map(([v,t])=>`<button type="button" role="menuitemradio" data-mode="${v}">${t}<span>${renderIcon('check')}</span></button>`).join('')}</div>`;
   bottom.querySelector('.capacitymini')?.after(control);if(!control.isConnected)bottom.append(control);
   const trigger=control.querySelector('button'),menu=control.querySelector('[popover]');
   const sync=()=>menu.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.mode===document.documentElement.dataset.sidebarMode)));sync();
@@ -29,7 +29,7 @@ function decorate(root=document){
   const isText=el.matches('.alert-link,.filter-manage-tags,[data-variant="text"]')||!!el.closest('td')&&!el.matches('.primary,.danger')&&!!el.textContent.trim();
   const kind=isText?'text':el.classList.contains('ghost')?'ghost':el.classList.contains('primary')?'primary':el.classList.contains('danger')?'danger':'default';
   el.dataset.d4Button=kind;
-  if(el.querySelector('svg')&&!el.textContent.trim())el.dataset.d4Icon='true';
+  if(el.querySelector('svg,.figma-icon')&&!el.textContent.trim())el.dataset.d4Icon='true';
  }
  for(const el of find('.settings-nav button')){el.setAttribute('aria-current',el.classList.contains('active')?'page':'false');}
 }

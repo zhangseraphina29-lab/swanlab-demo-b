@@ -20,3 +20,5 @@ test('confirmation uses authenticated account and preserves existing role; inval
  assert.throws(()=>I.acceptAuthenticatedInvitation(s,link.id),/失效/);
  assert.equal(M.currentOrg(s).members.some(m=>m.email==='revoked@example.com'),false);
 });
+
+test('new invitation links expire after two hours',()=>{const s=setup(),link=M.createInviteLink(s,'贡献者');assert.equal(Date.parse(link.expires)-Date.parse(s.now),2*60*60*1000);});

@@ -16,6 +16,8 @@
 - [design-reference/supabase/tokens.css:51](../../../design-reference/supabase/tokens.css) · 条件：`[data-design-system],
 [data-design-system][data-ds-mode="light"]`
   - 值：`Inter, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif`
+- [src/styles/figma-system.css:248](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
+  - 值：`"PingFang SC",-apple-system,BlinkMacSystemFont,"Noto Sans SC",sans-serif`
 - [src/styles/figma-ui-new.css:162](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"] body`
   - 值：`"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif`
 

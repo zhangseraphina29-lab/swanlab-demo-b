@@ -21,8 +21,9 @@
 12. [src/styles/pricing.css](../../../src/styles/pricing.css)
 13. [src/styles/organization-overview.css](../../../src/styles/organization-overview.css)
 14. [src/styles/fireworks-theme.css](../../../src/styles/fireworks-theme.css)
-15. [src/styles/figma-ui-new.css](../../../src/styles/figma-ui-new.css)
-16. [src/styles/index.css](../../../src/styles/index.css)
+15. [src/styles/figma-system.css](../../../src/styles/figma-system.css)
+16. [src/styles/figma-ui-new.css](../../../src/styles/figma-ui-new.css)
+17. [src/styles/index.css](../../../src/styles/index.css)
 
 ## 实现文件
 
@@ -36,10 +37,13 @@
 - [index.html](../../../index.html)
 - [package.json](../../../package.json)
 - [src/App.jsx](../../../src/App.jsx)
+- [src/api-key-binding.js](../../../src/api-key-binding.js)
 - [src/auth-motion.js](../../../src/auth-motion.js)
 - [src/auth-particles.js](../../../src/auth-particles.js)
+- [src/avatar.js](../../../src/avatar.js)
 - [src/billing-adapter.js](../../../src/billing-adapter.js)
 - [src/billing-ui.js](../../../src/billing-ui.js)
+- [src/bulk-management.js](../../../src/bulk-management.js)
 - [src/components/DashboardLayout.jsx](../../../src/components/DashboardLayout.jsx)
 - [src/components/OrganizationOverviewStats.jsx](../../../src/components/OrganizationOverviewStats.jsx)
 - [src/controller.js](../../../src/controller.js)
@@ -55,10 +59,12 @@
 - [src/permission-group-history.js](../../../src/permission-group-history.js)
 - [src/permission-groups-ui.js](../../../src/permission-groups-ui.js)
 - [src/permission-groups.js](../../../src/permission-groups.js)
+- [src/preview-data.js](../../../src/preview-data.js)
 - [src/pricing-ui.js](../../../src/pricing-ui.js)
 - [src/render-page.jsx](../../../src/render-page.jsx)
 - [src/storage-trend.js](../../../src/storage-trend.js)
 - [src/tab-motion.js](../../../src/tab-motion.js)
 - [src/usage-ui.js](../../../src/usage-ui.js)
+- [src/user-hover-card.js](../../../src/user-hover-card.js)
 - [vite.config.js](../../../vite.config.js)
 <!-- generated:end -->

@@ -35,6 +35,8 @@
   - 值：`var(--sb-color-surface-panel)`
 - [src/styles/lucide-theme.css:7](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
   - 值：`var(--bg-canvas)`
+- [src/styles/figma-system.css:8](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`var(--bg-canvas)`
 - [src/styles/figma-ui-new.css:8](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
   - 值：`#FFFFFF`
 

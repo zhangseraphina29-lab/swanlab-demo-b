@@ -30,3 +30,10 @@
 - [src/styles/lucide-theme.css:163](../../../src/styles/lucide-theme.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+
+## 2026-12-01 · Figma 同步
+
+Figma 确认的紫灰色值映射到现有 bg/text/border/action 语义变量，并同步 d4/sb 兼容变量。新增 border-accent、activity-experiment、figma-card-shadow；业务组件引用语义变量。浅色皮肤统一应用于全局共用控件。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。

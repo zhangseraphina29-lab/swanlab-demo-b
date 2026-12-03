@@ -4,7 +4,7 @@ import { currentOrg, isManager, canAccessProject } from './model.js';
 export function organizationOverviewStats(state) {
   if (!isManager(state)) return null;
   const org = currentOrg(state);
-  const members = org.members.filter(member => member.status === 'active');
+  const members = (state.previewDataMode==='empty'?[]:org.members).filter(member => member.status === 'active');
   const totalExperiments = org.projects.reduce((sum, project) => sum + project.experiments, 0);
   // Fixed demo activity counts, capped by the selected organization totals.
   const hasExperiments = totalExperiments > 0;

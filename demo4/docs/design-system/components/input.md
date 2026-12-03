@@ -32,3 +32,10 @@
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
 
 用户于 2026-11-25 指定：输入框、下拉选择器等控件默认边框调浅。实现记录：两套紫色主题的 border-control 浅色从 neutral-600 调整为 neutral-400；深色从 neutral-500 调整为 neutral-700，使轮廓在对应背景下更柔和。通过 fireworks-theme.css 覆盖语义映射，保留原始色阶；聚焦 focus-ring、错误 danger-text 保持独立。
+
+
+## 2026-12-01 · Figma 同步
+
+表单输入 34px 高、14px 字、8px 12px 内边距、4px 圆角，填充 bg-muted、边框 border-control。搜索框单独使用白底 30px、12px；错误和焦点沿用独立语义角色。
+
+来源：[Figma 页面与组件规范](../reference/figma-858.md)。实现：[figma-system.css](../../../src/styles/figma-system.css)。

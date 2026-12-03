@@ -255,7 +255,7 @@ html[data-demo="4"] body .scope-options button[aria-pressed=true]:after {
  }
  html[data-demo="4"] body .search:hover:not(:focus-within) {border-color:#BAC0CF!important;background:#FFFFFF!important;}
  html[data-demo="4"] body .search:focus-within {border-color:transparent!important;outline:1px solid #594DB9!important;outline-offset:-1px!important;box-shadow:none!important;}
- html[data-demo="4"] body .search>svg {position:absolute!important;left:10px!important;top:50%!important;transform:translateY(-50%)!important;width:14px!important;height:14px!important;pointer-events:none;flex:none;}
+ html[data-demo="4"] body .search>:is(svg,.figma-icon) {position:absolute!important;left:10px!important;top:50%!important;transform:translateY(-50%)!important;width:14px!important;height:14px!important;pointer-events:none;flex:none;}
  html[data-demo="4"] body .search input,
  html[data-demo="4"] body .search input:is(:hover,:focus,:focus-visible) {
   display:block;width:100%!important;max-width:100%!important;min-width:0;box-sizing:border-box;
@@ -294,4 +294,17 @@ html[data-demo="4"] body .recent-menu-settings svg {width:14px;height:14px;}
  html[data-demo="4"] body #content .search input:is(:hover,:focus,:focus-visible),
  html[data-demo="4"] body #modal .search input,
  html[data-demo="4"] body #modal .search input:is(:hover,:focus,:focus-visible) {outline:0!important;border:0!important;box-shadow:none!important;background:transparent!important;}
+}
+
+/* Keep the merged recent feed icons consistent with the selected design palette. */
+html[data-demo="4"] body .recent-update-list .recent-project>:is(svg,.figma-icon) {color:#6050D0;}
+html[data-demo="4"] body .recent-update-list .recent-flask>:is(svg,.figma-icon) {color:#5BAE98;}
+
+/* This first-declared layer wins important rules inherited from both style systems. */
+@layer ui-merge-fixes {
+ html[data-demo="4"] body :is(.search,.command-search) input,
+ html[data-demo="4"] body :is(.search,.command-search) input:is(:focus,:focus-visible) {outline:0!important;border:0!important;box-shadow:none!important;}
+ html[data-demo="4"] body button.primary {background:#1F1F1F!important;border-color:#1F1F1F!important;color:#fff!important;}
+ html[data-demo="4"] body button.primary:hover:not(:disabled) {background:#383838!important;border-color:#383838!important;}
+ html[data-demo="4"] body button.primary:active:not(:disabled) {background:#111111!important;border-color:#111111!important;}
 }

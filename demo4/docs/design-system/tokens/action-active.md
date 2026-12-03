@@ -29,12 +29,16 @@
   - 值：`var(--magenta-100)`
 - [src/styles/lucide-theme.css:62](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"][data-theme="dark"][data-palette="magenta"]`
   - 值：`var(--magenta-700)`
-- [src/styles/fireworks-theme.css:31](../../../src/styles/fireworks-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
-  - 值：`color-mix(in srgb,var(--action-primary) 80%,black)`
+- [src/styles/figma-system.css:7](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#4434a6`
+- [src/styles/figma-system.css:574](../../../src/styles/figma-system.css) · 条件：`@layer pr3-interactions → html[data-demo="4"] body :is(button.primary,[data-d4-button="primary"])`
+  - 值：`var(--neutral-900)`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 
 ## 直接引用示例（最多六处）
 
 - [src/styles/lucide-theme.css:11](../../../src/styles/lucide-theme.css)：`background: var(--action-active)`
+- [src/styles/figma-system.css:578](../../../src/styles/figma-system.css)：`background: var(--action-active)`
+- [src/styles/figma-system.css:578](../../../src/styles/figma-system.css)：`border-color: var(--action-active)`
 <!-- generated:end -->

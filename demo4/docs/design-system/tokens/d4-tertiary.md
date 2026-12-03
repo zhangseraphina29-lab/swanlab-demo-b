@@ -19,6 +19,8 @@
   - 值：`#989a99`
 - [src/styles/lucide-theme.css:3](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
   - 值：`var(--text-secondary)`
+- [src/styles/figma-system.css:251](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
+  - 值：`var(--text-disabled)`
 - [src/styles/figma-ui-new.css:11](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
   - 值：`#9593A4`
 

@@ -23,10 +23,17 @@
   - 值：`var(--neutral-500)`
 - [src/styles/fireworks-neutral-tokens.css:99](../../../src/styles/fireworks-neutral-tokens.css) · 条件：`html[data-palette="neutral-purple"][data-theme="dark"]`
   - 值：`var(--neutral-500)`
+- [src/styles/figma-system.css:5](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#9593a4`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 
 ## 直接引用示例（最多六处）
 
 - [src/styles/lucide-theme.css:15](../../../src/styles/lucide-theme.css)：`color: var(--text-disabled)`
+- [src/styles/figma-system.css:117](../../../src/styles/figma-system.css)：`color: var(--text-disabled)`
+- [src/styles/figma-system.css:124](../../../src/styles/figma-system.css)：`color: var(--text-disabled)`
+- [src/styles/figma-system.css:130](../../../src/styles/figma-system.css)：`color: var(--text-disabled)`
+- [src/styles/figma-system.css:131](../../../src/styles/figma-system.css)：`color: var(--text-disabled)`
+- [src/styles/figma-system.css:132](../../../src/styles/figma-system.css)：`color: var(--text-disabled)`
 <!-- generated:end -->

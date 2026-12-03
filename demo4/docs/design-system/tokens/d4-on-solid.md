@@ -19,6 +19,8 @@
   - 值：`#edefee`
 - [src/styles/lucide-theme.css:5](../../../src/styles/lucide-theme.css) · 条件：`html[data-demo="4"],html[data-demo="4"][data-theme="dark"]`
   - 值：`var(--action-text)`
+- [src/styles/figma-system.css:250](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
+  - 值：`var(--action-text)`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

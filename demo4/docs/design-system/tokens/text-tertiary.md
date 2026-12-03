@@ -18,10 +18,10 @@
 
 ## 直接引用示例（最多六处）
 
-- [src/styles/organization-overview.css:246](../../../src/styles/organization-overview.css)：`background: var(--text-tertiary)`
 - [src/styles/figma-ui-new.css:42](../../../src/styles/figma-ui-new.css)：`color: var(--text-tertiary)`
 - [src/styles/figma-ui-new.css:43](../../../src/styles/figma-ui-new.css)：`color: var(--text-tertiary)`
 - [src/styles/figma-ui-new.css:45](../../../src/styles/figma-ui-new.css)：`color: var(--text-tertiary)`
 - [src/styles/figma-ui-new.css:108](../../../src/styles/figma-ui-new.css)：`color: var(--text-tertiary)`
 - [src/styles/figma-ui-new.css:109](../../../src/styles/figma-ui-new.css)：`color: var(--text-tertiary)`
+- [src/styles/figma-ui-new.css:112](../../../src/styles/figma-ui-new.css)：`color: var(--text-tertiary)`
 <!-- generated:end -->

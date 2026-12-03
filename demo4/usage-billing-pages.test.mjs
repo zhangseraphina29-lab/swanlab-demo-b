@@ -10,13 +10,13 @@ const usage=s=>renderUsagePage({...helpers,state:s,model});
 test('usage does not disclose billing and preserves missing measurement rather than showing zero',()=>{
  const s=model.seed();s.user='u1';const org=model.currentOrg(s);org.used=null;org.capacity=null;
  const html=usage(s);
- assert.match(html,/用量暂不可用/);assert.match(html,/最近更新 —/);assert.match(html,/请联系组织 Owner/);
+ assert.match(html,/用量暂不可用/);assert.match(html,/最近更新 —/);assert(!html.includes('购买'));assert(!html.includes('前往账单'));
  for(const secret of ['user0@example.com','账单接收邮箱','Visa','CNY','data-action="storagePurchase"'])assert(!html.includes(secret));
  org.used=0;org.capacity=10e9;assert.match(usage(s),/已用存储<\/small><strong>0 GB/);
 });
 test('usage storage routes preserve project identity and demo trend is explicit',()=>{
  const s=model.seed(),org=model.currentOrg(s);const before=structuredClone(org),html=usage(s);
- assert.match(html,/data-action="storagePurchase"/);assert.match(html,/data-id="freep0"/);
+ assert(!html.includes('data-action="storagePurchase"'));assert(!html.includes('资源包状态'));assert.match(html,/data-id="freep0"/);
  assert.match(html,/模拟数据 · 最近 7 天/);assert.match(html,/不代表真实计量/);
  assert(!html.includes('billing-org-context'));
  const series=storageTrendSeries(org,s.now);
@@ -47,7 +47,7 @@ test('billing renders separately, rechecks owner access and new purchase grants 
 test('recycled projects stay in storage usage until permanent deletion and show occupied bytes',()=>{
  const s=model.seed(),org=model.currentOrg(s),project=org.projects[0],used=org.used;
  model.recycleProject(s,project.id);assert.equal(org.used,used);
- assert.match(usage(s),/1 个待清理项目 · 3.2 GB/);assert.match(usage(s),/回收站计入已用存储/);
+ assert.match(usage(s),/归档 3.2 GB/);assert.match(usage(s),/storage-archived/);assert(!usage(s).includes('用量限制状态'));assert(!usage(s).includes('进入归档'));
  model.restoreProject(s,project.id);assert.equal(org.used,used);
  model.recycleProject(s,project.id);model.purgeProject(s,project.id);assert.equal(org.used,used-project.bytes);
 });

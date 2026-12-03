@@ -5,6 +5,14 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--sb-type-size-28`](../tokens/sb-type-size-28.md) | 1 |
+| [`--sb-type-weight-450`](../tokens/sb-type-weight-450.md) | 1 |
+| [`--sb-type-weight-500`](../tokens/sb-type-weight-500.md) | 1 |
+| [`--sb-type-weight-600`](../tokens/sb-type-weight-600.md) | 1 |
+| [`--selected`](../tokens/selected.md) | 5 |
+| [`--sidebar`](../tokens/sidebar.md) | 5 |
+| [`--sidebar-width`](../tokens/sidebar-width.md) | 5 |
+| [`--soft`](../tokens/soft.md) | 10 |
 | [`--success-100`](../tokens/success-100.md) | 2 |
 | [`--success-200`](../tokens/success-200.md) | 2 |
 | [`--success-300`](../tokens/success-300.md) | 2 |
@@ -17,11 +25,11 @@
 | [`--success-900`](../tokens/success-900.md) | 2 |
 | [`--success-bg`](../tokens/success-bg.md) | 4 |
 | [`--success-text`](../tokens/success-text.md) | 4 |
-| [`--surface`](../tokens/surface.md) | 12 |
-| [`--text-disabled`](../tokens/text-disabled.md) | 4 |
+| [`--surface`](../tokens/surface.md) | 13 |
+| [`--text-disabled`](../tokens/text-disabled.md) | 5 |
 | [`--text-muted`](../tokens/text-muted.md) | 2 |
-| [`--text-primary`](../tokens/text-primary.md) | 5 |
-| [`--text-secondary`](../tokens/text-secondary.md) | 5 |
+| [`--text-primary`](../tokens/text-primary.md) | 6 |
+| [`--text-secondary`](../tokens/text-secondary.md) | 6 |
 | [`--text-tertiary`](../tokens/text-tertiary.md) | 1 |
 | [`--toolbar-height`](../tokens/toolbar-height.md) | 5 |
 | [`--upgrade-shadow`](../tokens/upgrade-shadow.md) | 5 |

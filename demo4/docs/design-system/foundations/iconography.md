@@ -6,12 +6,6 @@
 
 ## 已确定规则
 
-用户于 2026-11-26 更新置顶规则：置顶前后均使用 pushpin-diagonal，已置顶为 #594DB9 实心；不再使用 pushpin-diagonal-off。操作含义和无障碍名称仍随状态切换。
-
-用户于 2026-11-26 指定取消置顶 `pushpin-diagonal-off` 内部不填充；SVG 及内部路径固定 `fill:none`，包括已置顶状态及 hover，保持线性描边。
-
-用户于 2026-11-26 指定 Qingicon 线性图标映射：置顶 `pushpin-diagonal`、取消置顶 `pushpin-diagonal-off`、官方文档 `book-open-2`、搜索 `search-2`。SVG 来自 Qingicon 官方 `assets.qingicon.com/icons/line/{Map,Education,System}.json`；置顶图标按可执行操作切换，卡片及更多菜单一致。图标名称映射同步于 `qingicon-mapping.json`。
-
 > - 图标统一 QingIcon 对应语义的线性图标、1.5px 线宽；升级按钮使用指定四芒星 SVG，当前为 outline 样式。
 
 来源：[demo4-UI规则.md · 第 42 行](../sources/ui.txt)
@@ -36,3 +30,11 @@
 - [src/styles/foundations.css:151](../../../src/styles/foundations.css)
 - [业务模板与事件：controller.js](../../../src/controller.js)
 - [按钮与导航装饰：demo4-ui.js](../../../src/demo4-ui.js)
+
+## 2026-12-02 · Figma 图标优先
+
+来源：用户要求图标严格遵循设计稿。设计稿已有对应资产的图标使用本地原始 SVG 导出文件，通过共享 renderIcon 输出，CSS mask 继承语义前景色；按原始画布比例保留图形尺寸，复用既有控件的方向、状态和布局。覆盖下拉箭头、搜索、快捷入口、侧栏、列表切换、新建、更多、勾选、实验及成员等 22 项。资产映射见 icons.js 的 figmaIcons，来源节点 858:1420 和 858:240。设计稿未提供对应资产的其他操作图标暂保留现有图标，不把这些项目记录为已完成设计稿核对。
+
+## 2026-12-03 · 生产构建资源路径
+
+Figma 蒙版图标以页面 baseURI 解析为绝对地址再传入 CSS 变量，避免构建后相对路径按 CSS 文件目录解析为 assets/assets。保留原设计稿 SVG 和尺寸比例，不替换图标形状
