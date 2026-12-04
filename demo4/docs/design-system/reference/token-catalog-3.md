@@ -26,8 +26,8 @@
 | [`--sb-color-text-muted`](../tokens/sb-color-text-muted.md) | 1 |
 | [`--sb-color-text-primary`](../tokens/sb-color-text-primary.md) | 1 |
 | [`--sb-font-body`](../tokens/sb-font-body.md) | 3 |
-| [`--sb-font-heading`](../tokens/sb-font-heading.md) | 2 |
-| [`--sb-font-mono`](../tokens/sb-font-mono.md) | 1 |
+| [`--sb-font-heading`](../tokens/sb-font-heading.md) | 3 |
+| [`--sb-font-mono`](../tokens/sb-font-mono.md) | 2 |
 | [`--sb-foreground`](../tokens/sb-foreground.md) | 1 |
 | [`--sb-layout-rail`](../tokens/sb-layout-rail.md) | 1 |
 | [`--sb-layout-sidebar`](../tokens/sb-layout-sidebar.md) | 1 |

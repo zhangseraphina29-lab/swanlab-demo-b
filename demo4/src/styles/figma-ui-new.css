@@ -159,7 +159,7 @@ html[data-demo="4"] body button.danger {background:#D05052;color:#FFFFFF;border-
 
 /* Exact dimensions from Figma properties; override legacy shell sizing. */
 html[data-demo="4"] body {
- --sb-font-body:"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
+ --sb-font-body:"Inter Numerals","PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
  font-family:var(--sb-font-body);font-weight:400;
 }
 @layer unified-hover {
@@ -334,3 +334,17 @@ html[data-demo="4"] body .recent-update-list .recent-flask>:is(svg,.figma-icon) 
 }
 
 @layer ui-merge-fixes {html[data-demo="4"] body #content .recent-update-filter>summary:is(:hover,:focus,:active), html[data-demo="4"] body #content .recent-update-filter[open]>summary {background:#fff!important;}}
+
+/* Only digits use this face; all other glyphs retain the existing fallback stack. */
+@font-face {
+ font-family:"Inter Numerals";
+ src:url("../../assets/inter-latin.woff2") format("woff2");
+ font-style:normal;
+ font-weight:100 900;
+ font-display:swap;
+ unicode-range:U+0030-0039;
+}
+html[data-demo="4"] body {
+ --sb-font-heading:var(--sb-font-body);
+ --sb-font-mono:"Inter Numerals","Source Code Pro","Office Code Pro",Menlo,monospace;
+}

@@ -18,6 +18,8 @@
   - 值：`Manrope, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif`
 - [src/styles/figma-system.css:249](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
   - 值：`var(--sb-font-body)`
+- [src/styles/figma-ui-new.css:348](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"] body`
+  - 值：`var(--sb-font-body)`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 
