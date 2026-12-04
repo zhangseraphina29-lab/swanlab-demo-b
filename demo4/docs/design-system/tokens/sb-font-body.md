@@ -19,7 +19,7 @@
 - [src/styles/figma-system.css:248](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]`
   - 值：`"PingFang SC",-apple-system,BlinkMacSystemFont,"Noto Sans SC",sans-serif`
 - [src/styles/figma-ui-new.css:162](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"] body`
-  - 值：`"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif`
+  - 值：`"Inter Numerals","PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 
