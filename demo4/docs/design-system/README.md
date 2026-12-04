@@ -71,7 +71,7 @@
 
 - [原型验证面板](patterns/verification-panel.md)
 
-- [自定义角色 · Custom Role](patterns/custom-role.md) · [项目范围与授权](patterns/project-access.md)
+- [自定义角色 · Custom Role](patterns/custom-role.md) · [项目范围与授权](patterns/project-access.md) · [授权对象选择](patterns/project-access-picker.md)
 
 - [组织概览 · Organization Overview](patterns/organization-overview.md)
 

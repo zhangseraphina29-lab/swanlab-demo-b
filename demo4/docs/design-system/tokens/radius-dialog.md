@@ -21,4 +21,6 @@
 ## 直接引用示例（最多六处）
 
 - [src/styles/auth.css:26](../../../src/styles/auth.css)：`border-radius: var(--radius-dialog)`
+- [src/styles/project-access-picker.css:55](../../../src/styles/project-access-picker.css)：`border-radius: var(--radius-dialog)`
+- [src/styles/project-access-picker.css:83](../../../src/styles/project-access-picker.css)：`border-radius: var(--radius-dialog)`
 <!-- generated:end -->

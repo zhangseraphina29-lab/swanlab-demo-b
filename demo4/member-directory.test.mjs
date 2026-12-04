@@ -27,7 +27,7 @@ test('upgrade preserves actual dates and adds demo fixture only to demo members'
  assert.equal(m.joinedAtTime,'2026-09-01T00:00:00Z');
 });
 test('new organization and invited member store actual state clock',()=>{
- const s=seed();const org=createOrganization(s,'测试组织','region-a');
+ const s=seed();const org=createOrganization(s,'测试组织');
  assert.equal(org.members[0].joinedAtTime,s.now);
  const invite=inviteMember(s,'new@example.com','贡献者');
  assert.equal(acceptInvite(s,invite.id,invite.email).joinedAtTime,s.now);
@@ -74,18 +74,13 @@ test('member directory defaults to all statuses and supports multiple status fil
  assert.equal(directoryEntries(org,[]).length,all.length);
 });
 
-test('public paid organizations enforce 100 reserved member slots across entry paths',()=>{
- const s=seed();s.orgId='paid';const org=s.orgs[1];
- org.members=Array.from({length:99},(_,i)=>({id:'u'+i,name:'Member '+i,email:'member'+i+'@example.com',role:i===0?'Owner':'贡献者',status:'active'}));
- assert.equal(memberLimit(org),100);
- const invite=inviteMember(s,'last@example.com','贡献者');
- assert.throws(()=>inviteMember(s,'overflow@example.com','贡献者'),/名额已满/);
+test('public limits count frozen members but not invitations; restoring uses no additional slot',()=>{
+ const s=seed();s.orgId='paid';s.deploymentMode='public';const org=s.orgs[1];org.deploymentMode='public';
+ org.members=Array.from({length:14},(_,i)=>({id:'u'+i,name:'Member '+i,email:'member'+i+'@example.com',role:i===0?'Owner':'贡献者',status:'active'}));org.invites=[];
+ const invite=inviteMember(s,'last@example.com','贡献者');inviteMember(s,'overflow@example.com','贡献者');
  org.members.push({id:'disabled',name:'Disabled',email:'disabled@example.com',role:'贡献者',status:'disabled'});
- assert.throws(()=>setMemberStatus(s,'disabled','active'),/名额/);
+ assert.equal(memberLimit(org),15);setMemberStatus(s,'disabled','active');
+ assert.throws(()=>acceptInvite(s,invite.id,'last@example.com'),/名额/);
  org.linkInvites=[{id:'link',role:'贡献者',status:'active',expires:'2027-01-01T00:00:00Z'}];
- assert.throws(()=>redeemInviteLink(s,'link','overflow@example.com'),/名额已满/);
- acceptInvite(s,invite.id,'last@example.com');
- assert.equal(org.members.filter(m=>m.status==='active').length,100);
- assert.equal(memberLimit(org,'private'),Infinity);
- assert.equal(memberLimit({...org,paid:false}),10);
+ assert.throws(()=>redeemInviteLink(s,'link','overflow@example.com'),/名额/);assert.equal(memberLimit(org,'private'),Infinity);
 });

@@ -25,17 +25,17 @@ test('only managers review, approval adds contributor without switching reviewer
  J.enterApprovedOrganization(s,a.id);assert.equal(s.registration,null);assert.equal(s.orgId,org.id);assert.equal(s.page,'orgOverview');
  assert.equal(s.orgs.some(o=>o.id==='personal:'+a.email),false);
 });
-test('rejection creates no membership and does not allow duplicate application',()=>{
+test('rejection preserves history and allows a new application',()=>{
  const s=setup(),org=M.currentOrg(s),a=J.submitApplication(s,org.id);
  J.reviewApplication(s,a.id,'rejected');assert.equal(a.status,'rejected');
  assert.equal(org.members.some(m=>m.email===a.email),false);
  assert.throws(()=>J.enterApprovedOrganization(s,a.id));
- assert.throws(()=>J.submitApplication(s,org.id),/不能重复申请/);
- assert.equal(org.joinApplications.length,1);
+ const next=J.submitApplication(s,org.id);assert.notEqual(next.id,a.id);assert.equal(next.status,'pending');
+ assert.equal(org.joinApplications.length,2);
 });
 test('capacity and disabled members block approval without marking request processed',()=>{
  const s=setup(),org=M.currentOrg(s),a=J.submitApplication(s,org.id);
- org.paid=false;org.members=Array.from({length:10},(_,i)=>({id:'u'+i,email:'full'+i+'@example.com',role:i?'贡献者':'Owner',status:'active'}));org.invites=[];
+ org.paid=false;org.members=Array.from({length:15},(_,i)=>({id:'u'+i,email:'full'+i+'@example.com',role:i?'贡献者':'Owner',status:'active'}));org.invites=[];
  assert.throws(()=>J.reviewApplication(s,a.id,'approved'));assert.equal(a.status,'pending');
  org.paid=true;org.members.push({id:'disabled',email:a.email,status:'disabled',role:'贡献者'});
  assert.throws(()=>J.reviewApplication(s,a.id,'approved'));assert.equal(a.status,'pending');

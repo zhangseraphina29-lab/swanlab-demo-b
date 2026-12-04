@@ -14,18 +14,25 @@ test('optional import keeps project roles, existing organization roles and uniqu
  M.transferProject(s,p.id,from.id,to.id,true);
  const m=to.members.find(m=>m.id==='u2');assert.equal(m.role,'贡献者');assert.equal(m.joinedAtTime,s.now);assert.equal(p.members.u2,'贡献');assert.equal(to.members.find(m=>m.id==='u0').role,'Owner');assert.equal(to.invites[0].status,'accepted');assert(from.members.some(m=>m.id==='u2'));
 });
-test('transfer rejects capacity, name, region and unauthorized targets atomically',()=>{
- for(const issue of ['capacity','name','region','permission']){
-  const {s,from,to,p}=fixture();if(issue==='capacity')to.capacity=1;if(issue==='name')to.projects.push({...p});if(issue==='region')to.region='other';if(issue==='permission')s.user='u2';
+test('transfer rejects capacity, name and unauthorized targets atomically',()=>{
+ for(const issue of ['capacity','name','permission']){
+  const {s,from,to,p}=fixture();if(issue==='capacity')to.capacity=1;if(issue==='name')to.projects.push({...p});if(issue==='permission')s.user='u2';
   const before=JSON.stringify(s);assert.throws(()=>M.transferProject(s,p.id,from.id,to.id,true));assert.equal(JSON.stringify(s),before);
  }
 });
 test('member quota, disabled accounts and email conflicts fail without partial transfer',()=>{
  for(const issue of ['quota','disabled','email']){
   const {s,from,to,p}=fixture();to.members=to.members.filter(m=>m.id!=='u2');
-  if(issue==='quota')to.members.push(...Array.from({length:9},(_,i)=>({id:'n'+i,email:`n${i}@example.com`,status:'active'})));
+  if(issue==='quota')to.members.push(...Array.from({length:13},(_,i)=>({id:'n'+i,email:`n${i}@example.com`,status:'active'})));
   if(issue==='disabled')to.members.push({...from.members[2],status:'disabled'});
   if(issue==='email')to.members.push({...from.members[2],id:'different'});
   const before=JSON.stringify(s);assert.throws(()=>M.transferProject(s,p.id,from.id,to.id,true));assert.equal(JSON.stringify(s),before);
  }
+});
+
+test('retired region metadata does not restrict transfers and is removed on upgrade',()=>{
+ const {s,from,to,p}=fixture();from.region='old-a';to.region='old-b';s.regionFailure=true;s.failureRegion='old-a';
+ M.transferProject(s,p.id,from.id,to.id,false);assert(to.projects.includes(p));
+ M.upgradePrototypeState(s);assert(!('regionFailure' in s));assert(!('failureRegion' in s));assert(s.orgs.every(org=>!('region' in org)));
+ const org=M.createOrganization(s,'无数据区组织');assert(!('region' in org));
 });

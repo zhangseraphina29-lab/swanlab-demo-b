@@ -635,3 +635,18 @@ html[data-demo="4"] body .org-overview .profile-info .overview-organization-id{f
 html[data-demo="4"] body button.organization-id-copy{display:inline-flex;align-items:center;justify-content:center;width:24px;min-width:24px;height:24px;min-height:24px;padding:4px;border:0;background:transparent;box-shadow:none;color:var(--text-secondary);flex-shrink:0}
 html[data-demo="4"] body button.organization-id-copy:hover{color:var(--brand-text);background:var(--brand-soft)}
 .organization-id-copy>.lucide{width:14px;height:14px}
+
+@layer pr3-interactions {
+ html[data-demo="4"] body .scope-options button{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:12px!important;padding:8px!important;background:transparent!important;color:var(--text-primary)!important;box-shadow:none!important;transform:none!important}
+ html[data-demo="4"] body .scope-options button::before,html[data-demo="4"] body .scope-options button::after{display:none!important}
+ html[data-demo="4"] body .scope-options button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--bg-muted)!important;color:var(--text-primary)!important}
+ html[data-demo="4"] body .scope-picker>summary>.lucide{transform:rotate(0deg)!important}
+ html[data-demo="4"] body .scope-picker[open]>summary>.lucide{transform:rotate(90deg)!important}
+}
+.scope-option-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.scope-option-check{display:flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:20px;color:var(--brand-text);visibility:hidden}
+.scope-option-check>.lucide{width:14px;height:14px}
+.scope-options button[aria-pressed=true] .scope-option-check{visibility:visible}
+
+/* Custom role members are identities, not selection controls. */
+html[data-demo="4"] .pg-member-node .pg-member-select{cursor:default;min-height:56px;box-sizing:border-box}

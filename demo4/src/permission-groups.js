@@ -1,16 +1,26 @@
 import {groupChangeDetails} from './permission-group-history.js';
 export const PROJECT_ROLES=['查看','贡献','管理'];
 const ROLE_ACTIONS={查看:['read','media'],贡献:['read','media','write'],管理:['read','media','write','manage','authorize','download','export']};
-export const allowedProjectRoles=member=>['Owner','管理员'].includes(member?.role)?['管理']:member?.role==='贡献者'?['贡献','管理']:PROJECT_ROLES;
-export const projectRoleForMember=(member,role)=>['Owner','管理员'].includes(member?.role)?'管理':member?.role==='贡献者'&&role==='查看'?'贡献':role;
+export const allowedProjectRoles=member=>['Owner','管理员'].includes(member?.role)?['管理']:PROJECT_ROLES;
+export const projectRoleForMember=(member,role)=>['Owner','管理员'].includes(member?.role)?'管理':role;
 export const groupsFor=org=>org.permissionGroups||[];
 export const activeMember=(org,id)=>org.members.find(m=>m.id===id&&m.status==='active');
 export const memberGroups=(org,id)=>activeMember(org,id)?groupsFor(org).filter(g=>g.memberIds.includes(id)):[];
-export const groupMemberRole=(group,uid,pid)=>group?.memberIds.includes(uid)&&group.projects[pid]?(group.memberProjectRoles?.[uid]?.[pid]||group.projects[pid]):undefined;
+export const groupMemberRole=(group,uid,pid)=>group?.memberIds.includes(uid)&&group.projects[pid]?group.projects[pid]:undefined;
 export function explicitSources(org,p,id){if(!activeMember(org,id))return [];return [...(p.members?.[id]?[{kind:'direct',name:'直接授权',role:projectRoleForMember(activeMember(org,id),p.members[id])}]:[]),...memberGroups(org,id).filter(g=>g.projects[p.id]).map(g=>({kind:'group',id:g.id,name:g.name,role:projectRoleForMember(activeMember(org,id),groupMemberRole(g,id,p.id))}))];}
-export function permissionSources(org,p,id){const m=activeMember(org,id);if(!m)return [];const sources=explicitSources(org,p,id);if(['Owner','管理员'].includes(m.role))sources.push({kind:'governance',name:'组织治理',role:'管理',actions:['read','media','write','manage','download','export']});else if(p.scope==='SPACE')sources.push({kind:'organization',name:'组织成员可见',role:m.role==='贡献者'?'贡献':'查看'});if(p.scope==='PUBLIC_READONLY')sources.push({kind:'public',name:'公开只读',role:'查看',actions:['read']});return sources;}
+export function permissionSources(org,p,id){
+ const m=activeMember(org,id);
+ if(org.members.some(person=>person.id===id&&person.status==='disabled'))return [];
+ const legacy=(org.legacyCollaborators||[]).filter(c=>c.id===id||m&&c.email?.toLowerCase()===m.email?.toLowerCase()).flatMap(c=>(c.grants||[]).filter(g=>g.projectId===p.id).map(g=>({kind:'legacy',name:'旧协作者授权',role:g.role})));
+ if(!m)return legacy;
+ const sources=[...explicitSources(org,p,id),...legacy];
+ if(['Owner','管理员'].includes(m.role))sources.push({kind:'governance',name:'组织治理',role:'管理',actions:ROLE_ACTIONS.管理});
+ else if(['SPACE','PUBLIC_READONLY'].includes(p.scope))sources.push({kind:'organization',name:'组织成员可见',role:m.role==='贡献者'?'贡献':'查看'});
+ if(p.scope==='PUBLIC_READONLY')sources.push({kind:'public',name:'公开只读',role:'查看',actions:['read']});
+ return sources;
+}
 export function effectivePermission(org,p,id){const sources=permissionSources(org,p,id),actions=[...new Set(sources.flatMap(x=>x.actions||ROLE_ACTIONS[x.role]||[]))];return {sources,actions,role:actions.includes('manage')?'管理':actions.includes('write')?'贡献':actions.includes('read')?'查看':'无权限'};}
-export const canAuthorize=(org,p,id)=>explicitSources(org,p,id).some(x=>(ROLE_ACTIONS[x.role]||[]).includes('authorize'));
+export const canAuthorize=(org,p,id)=>effectivePermission(org,p,id).actions.includes('authorize');
 export const projectMemberIds=(org,p)=>org.members.filter(m=>m.status==='active'&&explicitSources(org,p,m.id).length).map(m=>m.id);
 function manager(s,org){if(!['Owner','管理员'].includes(activeMember(org,s.user)?.role))throw Error('仅组织 Owner / 管理员可维护自定义角色');if(s.requestFailure)throw Error('保存失败，输入已保留，请关闭失败模拟后重试');}
 export function groupDraft(org,id){const g=groupsFor(org).find(g=>g.id===id);return g?structuredClone(g):{name:'',memberIds:[],projects:{},memberProjectRoles:{}};}
@@ -24,15 +34,6 @@ export function validateGroup(s,org,draft,id){
  const memberIds=[...new Set(draft.memberIds)],projects={...draft.projects},memberProjectRoles={};
  if(memberIds.some(uid=>!activeMember(org,uid)&&!before?.memberIds.includes(uid)))throw Error('只能添加本组织有效成员');
  for(const [pid,role] of Object.entries(projects))if((!org.projects.some(p=>p.id===pid)&&!(before?.projects[pid]&&(org.recycle||[]).some(p=>p.id===pid)))||!PROJECT_ROLES.includes(role))throw Error('请选择本组织项目及有效项目角色');
- for(const [uid,roles] of Object.entries(draft.memberProjectRoles||{})){
-  if(!memberIds.includes(uid))continue;
-  for(const [pid,role] of Object.entries(roles)){
-   if(!projects[pid])continue;
-   if(!PROJECT_ROLES.includes(role))throw Error('请选择有效的成员项目角色');
-   if(!allowedProjectRoles(org.members.find(m=>m.id===uid)).includes(role)&&before?.memberProjectRoles?.[uid]?.[pid]!==role)throw Error('成员项目角色不能低于组织角色');
-   (memberProjectRoles[uid]??={})[pid]=role;
-  }
- }
  const value={name,memberIds,projects,memberProjectRoles},required=new Set();
  const added=memberIds.some(uid=>!before?.memberIds.includes(uid));
  for(const [pid,role] of Object.entries(projects)){

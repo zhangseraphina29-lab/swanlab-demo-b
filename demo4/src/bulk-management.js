@@ -10,3 +10,5 @@ export function transferProjects(s,ids,targetId,includeMembers=false){ids=unique
 export function freezeMembers(s,ids){ids=uniqueIds(ids);transaction(s,draft=>{checkMembers(draft,ids);ids.forEach(id=>M.setMemberStatus(draft,id,'disabled'));});}
 export function transferMemberResources(s,ids,targetId){ids=uniqueIds(ids);transaction(s,draft=>{checkMembers(draft,ids);if(ids.includes(targetId))throw Error('接收成员不能在移除名单中');ids.forEach(id=>M.transferMemberResources(draft,id,targetId));});}
 export function removeMembers(s,ids){ids=uniqueIds(ids);transaction(s,draft=>{checkMembers(draft,ids);if(ids.some(id=>M.memberOwnedProjects(draft,id).length))throw Error('请先转移所选成员的全部资源，再移除成员');for(const id of ids){const member=M.currentOrg(draft).members.find(m=>m.id===id);if(member.status==='active')M.setMemberStatus(draft,id,'disabled');M.removeMember(draft,id);}});}
+
+export function restoreProjects(s,ids){ids=uniqueIds(ids);transaction(s,draft=>ids.forEach(id=>M.restoreProject(draft,id)));}

@@ -18,4 +18,6 @@
 
 @source "../";
 @import "./figma-system.css";
+
 @import "./figma-ui-new.css";
+@import "./project-access-picker.css";
