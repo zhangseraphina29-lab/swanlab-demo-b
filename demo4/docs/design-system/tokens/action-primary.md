@@ -33,6 +33,10 @@
   - 值：`#6050d0`
 - [src/styles/figma-system.css:574](../../../src/styles/figma-system.css) · 条件：`@layer pr3-interactions → html[data-demo="4"] body :is(button.primary,[data-d4-button="primary"])`
   - 值：`var(--neutral-900)`
+- [src/styles/figma-ui-new.css:7](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#6050D0`
+- [src/styles/figma-ui-new.css:183](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"] body`
+  - 值：`#1F1F1F`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

@@ -98,7 +98,7 @@ html .tag-color-field{border:0;padding:0;margin:18px 0 12px;min-width:0}html .ta
 html .tag-palette{display:grid;grid-template-columns:repeat(7,32px);gap:6px;margin-bottom:12px}
 html .tag-palette .tag-color-swatch{width:32px;min-width:32px;height:32px;padding:0;background:var(--swatch);border:1px solid #00000012;border-radius:var(--radius-sm);box-shadow:none}
 html .tag-palette .tag-color-swatch[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
-html .tag-color-custom{display:flex;align-items:center;gap:8px;max-width:300px}html .tag-color-custom input[type=color]{width:34px;min-width:34px;height:30px;padding:2px;border-radius:var(--radius-sm)}html .tag-color-custom input[name=color]{flex:1;min-width:0;font-family:monospace}
+html .tag-color-custom{display:flex;align-items:center;gap:8px;max-width:300px}html .tag-color-custom input[type=color]{width:34px;min-width:34px;height:30px;padding:2px;border-radius:var(--radius-sm)}html .tag-color-custom input[name=color]{flex:1;min-width:0;font-family:"Inter Numerals",monospace}
 html .tag-color-preview{display:flex;align-items:center;gap:10px;min-height:30px;margin-bottom:12px;color:var(--muted)}
 html #modal .tag-palette button.tag-color-swatch{background:var(--swatch)!important;color:transparent;filter:none;opacity:1}
 

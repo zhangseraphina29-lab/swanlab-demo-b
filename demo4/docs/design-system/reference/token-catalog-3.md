@@ -5,6 +5,8 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--sb-color-proposed-danger`](../tokens/sb-color-proposed-danger.md) | 2 |
+| [`--sb-color-proposed-focus-strong`](../tokens/sb-color-proposed-focus-strong.md) | 3 |
 | [`--sb-color-proposed-warning`](../tokens/sb-color-proposed-warning.md) | 2 |
 | [`--sb-color-raw-border`](../tokens/sb-color-raw-border.md) | 2 |
 | [`--sb-color-raw-canvas`](../tokens/sb-color-raw-canvas.md) | 2 |
@@ -23,9 +25,9 @@
 | [`--sb-color-surface-panel`](../tokens/sb-color-surface-panel.md) | 1 |
 | [`--sb-color-text-muted`](../tokens/sb-color-text-muted.md) | 1 |
 | [`--sb-color-text-primary`](../tokens/sb-color-text-primary.md) | 1 |
-| [`--sb-font-body`](../tokens/sb-font-body.md) | 2 |
-| [`--sb-font-heading`](../tokens/sb-font-heading.md) | 2 |
-| [`--sb-font-mono`](../tokens/sb-font-mono.md) | 1 |
+| [`--sb-font-body`](../tokens/sb-font-body.md) | 3 |
+| [`--sb-font-heading`](../tokens/sb-font-heading.md) | 3 |
+| [`--sb-font-mono`](../tokens/sb-font-mono.md) | 2 |
 | [`--sb-foreground`](../tokens/sb-foreground.md) | 1 |
 | [`--sb-layout-rail`](../tokens/sb-layout-rail.md) | 1 |
 | [`--sb-layout-sidebar`](../tokens/sb-layout-sidebar.md) | 1 |
@@ -63,6 +65,4 @@
 | [`--sb-type-size-15`](../tokens/sb-type-size-15.md) | 1 |
 | [`--sb-type-size-18`](../tokens/sb-type-size-18.md) | 1 |
 | [`--sb-type-size-22`](../tokens/sb-type-size-22.md) | 1 |
-| [`--sb-type-size-28`](../tokens/sb-type-size-28.md) | 1 |
-| [`--sb-type-weight-450`](../tokens/sb-type-weight-450.md) | 1 |
 <!-- generated:end -->

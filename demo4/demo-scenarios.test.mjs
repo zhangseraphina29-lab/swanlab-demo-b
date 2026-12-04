@@ -4,9 +4,9 @@ import * as M from './src/model.js';
 import * as G from './src/permission-groups.js';
 
 function scenario(mode){const s=M.seed();s.deploymentMode=mode;M.upgradePrototypeState(s);for(const org of s.orgs)org.deploymentMode=mode;return s;}
-test('public dataset allows 100 members and private dataset has no member limit',()=>{
- for(const mode of ['public','private']){const s=scenario(mode),org=M.currentOrg(s);assert.equal(M.memberLimit(org,mode),mode==='public'?100:Infinity);org.paid=false;M.createInviteLink(s,'查看者');assert.equal(org.linkInvites.at(-1).role,'查看者');}
- const s=scenario('public'),org=M.currentOrg(s);org.members=Array.from({length:100},(_,i)=>({id:i?'member'+i:'u0',name:'Member '+i,email:`m${i}@example.com`,role:i?'贡献者':'Owner',status:'active'}));org.invites=[];assert.throws(()=>M.redeemInviteLink(s,M.createInviteLink(s,'贡献者').id,'new@example.com'),/名额已满/);
+test('public dataset allows 15 members and private dataset has no member limit',()=>{
+ for(const mode of ['public','private']){const s=scenario(mode),org=M.currentOrg(s);assert.equal(M.memberLimit(org,mode),mode==='public'?15:Infinity);org.paid=false;M.createInviteLink(s,'查看者');assert.equal(org.linkInvites.at(-1).role,'查看者');}
+ const s=scenario('public'),org=M.currentOrg(s);org.members=Array.from({length:15},(_,i)=>({id:i?'member'+i:'u0',name:'Member '+i,email:`m${i}@example.com`,role:i?'贡献者':'Owner',status:'active'}));org.invites=[];assert.throws(()=>M.redeemInviteLink(s,M.createInviteLink(s,'贡献者').id,'new@example.com'),/名额已满/);
 });
 test('private permission groups do not require a paid plan, public rejects new groups',()=>{
  const s=scenario('private'),org=M.currentOrg(s);org.paid=false;const g=G.savePermissionGroup(s,org,{name:'研究组',memberIds:['u3'],projects:{[org.projects[0].id]:'查看'}});assert.equal(g.name,'研究组');

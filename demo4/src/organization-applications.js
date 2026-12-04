@@ -1,3 +1,4 @@
+import {resolveIdentity} from './account-identity.js';
 import {currentOrg,isManager,countMemberSlots,memberLimit,rememberAccount,upgradePrototypeState,member} from './model.js';
 
 export function submitApplication(state,organization,reason=''){
@@ -7,13 +8,13 @@ export function submitApplication(state,organization,reason=''){
  if(!query)throw Error('请输入组织 ID');
  const org=state.orgs.find(org=>org.id===query);
  if(!org)throw Error('未找到组织，请确认组织 ID');
- const email=applicant.email.trim().toLowerCase();
+ const identity=resolveIdentity(state,applicant),email=identity.email;applicant.email=email;applicant.phone=identity.phone;
  const member=org.members.find(m=>m.email.toLowerCase()===email);
  if(member)throw Error(member.status==='active'?'你已经是该组织成员':'当前账号在此组织已冻结，请联系管理员');
  if(reason.trim().length>500)throw Error('申请说明最多 500 字符');
  org.joinApplications??=[];
- if(org.joinApplications.some(a=>a.email===email))throw Error('你已申请过该组织，不能重复申请。请查看申请状态或联系组织管理员。');
- const application={id:crypto.randomUUID(),name:applicant.name,email,reason:reason.trim(),status:'pending',createdAt:new Date().toISOString()};
+ if(org.joinApplications.some(a=>a.email===email&&a.status==='pending'))throw Error('你已申请过该组织，不能重复申请。请查看申请状态或联系组织管理员。');
+ const application={id:crypto.randomUUID(),name:applicant.name,email,phone:applicant.phone,reason:reason.trim(),status:'pending',createdAt:new Date().toISOString()};
  org.joinApplications.push(application);applicant.joinSubmitted=true;return application;
 }
 
@@ -27,10 +28,10 @@ export function reviewApplication(state,id,decision){
   let member=org.members.find(m=>m.email.toLowerCase()===application.email);
   if(member?.status==='disabled')throw Error('该账号已冻结，请先处理成员状态');
   const pending=org.invites.filter(i=>i.email.toLowerCase()===application.email&&i.status==='pending');
-  if(member?.status!=='active'&&countMemberSlots(org)>=memberLimit(org,state.deploymentMode)&&!pending.length)throw Error('组织成员名额已满，请释放名额或升级后再通过');
+  if(!member&&countMemberSlots(org)>=memberLimit(org,state.deploymentMode))throw Error('组织成员名额已满，请释放名额后再通过');
   if(!member){
    const existing=state.orgs.flatMap(o=>o.members).find(m=>m.email.toLowerCase()===application.email);
-   member={id:existing?.id||'account:'+application.email,name:application.name,email:application.email,role:'贡献者',status:'active',joinedAt:org.members.length,joinedAtTime:new Date().toISOString()};
+   member={id:existing?.id||'account:'+application.email,name:application.name,email:application.email,phone:application.phone,role:'贡献者',status:'active',joinedAt:org.members.length,joinedAtTime:new Date().toISOString()};
    org.members.push(member);
   }
   pending.forEach(invite=>invite.status='accepted');
@@ -56,7 +57,7 @@ export function startJoinFlow(state){
  if(!state.registration){
   const current=member(state);
   if(!current||state.loggedOut)throw Error('请先登录后申请');
-  state.registration={name:state.profiles?.[state.user]?.name||current.name,email:current.email,country:state.country,returnTo:{orgId:state.orgId,page:state.page}};
+  state.registration={name:state.profiles?.[state.user]?.name||current.name,email:current.email,phone:current.phone,country:state.country,returnTo:{orgId:state.orgId,page:state.page}};
  }
  state.registration.step='join';
  state.registration.joinSubmitted=applicantApplications(state).length>0;
@@ -75,7 +76,7 @@ export function ensureDemoApplications(state){
   if(org.demoApplicationsVersion===1)continue;
   org.joinApplications??=[];
   for(const [index,name,email,reason] of [[1,'沈清','shenqing@example.com','希望加入组织参与模型评测'],[2,'顾言','guyan@example.com','申请参与项目协作']]){
-   if(!org.joinApplications.some(a=>a.email===email)&&!org.members.some(m=>m.email===email))org.joinApplications.push({id:org.id+'-demo-application-'+index,name,email,reason,status:'pending',createdAt:new Date(Date.parse(state.now||'2026-12-02T09:00:00Z')-index*3600000).toISOString()});
+   if(!org.joinApplications.some(a=>a.email===email&&a.status==='pending')&&!org.members.some(m=>m.email===email))org.joinApplications.push({id:org.id+'-demo-application-'+index,name,email,reason,status:'pending',createdAt:new Date(Date.parse(state.now||'2026-12-02T09:00:00Z')-index*3600000).toISOString()});
   }
   org.demoApplicationsVersion=1;
  }

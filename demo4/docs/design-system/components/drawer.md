@@ -1,5 +1,7 @@
 # 抽屉 · Drawer
 
+
+2026-12-03：用户指定 UI New 为最新视觉依据。当前实现与适用范围见 [Figma 设计落地](../FIGMA-UI-NEW.md)，覆盖本文冲突的历史视觉规则。
 [返回总目录](../README.md) · [规则来源与取舍](../reference/rule-sources.md)
 
 ## 已确定规则

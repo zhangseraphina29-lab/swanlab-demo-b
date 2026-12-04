@@ -22,7 +22,9 @@
 13. [src/styles/organization-overview.css](../../../src/styles/organization-overview.css)
 14. [src/styles/fireworks-theme.css](../../../src/styles/fireworks-theme.css)
 15. [src/styles/figma-system.css](../../../src/styles/figma-system.css)
-16. [src/styles/index.css](../../../src/styles/index.css)
+16. [src/styles/figma-ui-new.css](../../../src/styles/figma-ui-new.css)
+17. [src/styles/project-access-picker.css](../../../src/styles/project-access-picker.css)
+18. [src/styles/index.css](../../../src/styles/index.css)
 
 ## 实现文件
 
@@ -36,7 +38,9 @@
 - [index.html](../../../index.html)
 - [package.json](../../../package.json)
 - [src/App.jsx](../../../src/App.jsx)
+- [src/account-identity.js](../../../src/account-identity.js)
 - [src/api-key-binding.js](../../../src/api-key-binding.js)
+- [src/auth-login-methods.js](../../../src/auth-login-methods.js)
 - [src/auth-motion.js](../../../src/auth-motion.js)
 - [src/auth-particles.js](../../../src/auth-particles.js)
 - [src/avatar.js](../../../src/avatar.js)
@@ -60,6 +64,8 @@
 - [src/permission-groups.js](../../../src/permission-groups.js)
 - [src/preview-data.js](../../../src/preview-data.js)
 - [src/pricing-ui.js](../../../src/pricing-ui.js)
+- [src/project-access-picker.js](../../../src/project-access-picker.js)
+- [src/project-access-selection.js](../../../src/project-access-selection.js)
 - [src/render-page.jsx](../../../src/render-page.jsx)
 - [src/storage-trend.js](../../../src/storage-trend.js)
 - [src/tab-motion.js](../../../src/tab-motion.js)

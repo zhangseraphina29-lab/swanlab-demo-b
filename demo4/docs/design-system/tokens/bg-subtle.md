@@ -25,6 +25,8 @@
   - 值：`var(--neutral-800)`
 - [src/styles/figma-system.css:3](../../../src/styles/figma-system.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
   - 值：`#fcfcfd`
+- [src/styles/figma-ui-new.css:4](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"]:not([data-theme="dark"])`
+  - 值：`#F6F6F9`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

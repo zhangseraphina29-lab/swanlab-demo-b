@@ -1,5 +1,7 @@
 # 图标 · Iconography
 
+2026-12-03 按 Figma 属性及用户批注：顶部资源入口为 28px 圆形描边按钮及 16px 图标，左下角看板入口改为紫色头部齿轮轮廓。
+
 [返回总目录](../README.md) · [规则来源与取舍](../reference/rule-sources.md)
 
 ## 已确定规则

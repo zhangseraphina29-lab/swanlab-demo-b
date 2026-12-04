@@ -4,6 +4,8 @@
 
 ## 已确定规则
 
+2026-12-03 用户指定：回收站项目、实验、权限组标签页去掉选中及 hover 的矩形背景填充，保留文字与下划线。
+
 > - 所有 `.tabs` 使用单条 2px 中性下划线，220ms cubic-bezier(.65,0,.35,1)，从当前显示位置移动至目标；只动画 transform，首次渲染不播放。
 
 来源：[demo4-motion-guidelines.md · 第 42 行](../sources/motion.txt)

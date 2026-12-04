@@ -22,7 +22,7 @@ function add(f,panel,ids){f.ui.action('pg-picker-open',{panel});for(const id of 
 test('name errors persist, then corrected form previews and saves',()=>run(f=>{
  f.elements['#pg-form'].onsubmit({preventDefault(){}});assert.match(f.elements['#pg-name-error'].textContent,/名称必填/);assert(f.elements['#pg-name'].focused);
  f.elements['#pg-name'].value='有效组';f.elements['#pg-name'].oninput({target:f.elements['#pg-name']});f.elements['#pg-form'].onsubmit({preventDefault(){}});
- assert.equal(f.dialogs.at(-1).title,'确认自定义角色变更');f.elements['[data-action="pg-commit"]'].onclick();assert(f.o.permissionGroups.some(g=>g.name==='有效组'));
+ assert.equal(f.dialogs.at(-1).title,'确认自定义角色变更');f.elements['[data-action="pg-commit"]'].onclick();assert(f.o.permissionGroups.some(g=>g.name==='有效组'));assert.equal(f.s.page,'permissionGroups');assert.equal(f.ui.changed(),null);assert.match(f.ui.page(),/有效组/);
 }));
 
 test('picker stages selection, cancellation leaves main form untouched and confirm applies it',()=>run(f=>{
@@ -30,7 +30,7 @@ test('picker stages selection, cancellation leaves main form untouched and confi
  f.ui.action('pg-picker-open',{panel:'members'});let box=f.dialogs.at(-1).picks[0];box.checked=true;box.onchange();
  assert.match(f.ui.page(true),/＋ 添加成员/);
  f.ui.action('pg-picker-open',{panel:'members'});assert(!f.dialogs.at(-1).picks[0].checked);
- add(f,'members',['u2']);assert(f.ui.page(true).includes('张楠'));f.ui.action('pg-inspect',{id:'u2'});assert.match(f.ui.page(true),/继承组权限/);
+ add(f,'members',['u2']);assert(f.ui.page(true).includes('张楠'));assert(!f.ui.page(true).includes('data-action="pg-inspect"'));
 }));
 
 test('drawer search and header select all only add eligible results and preserve selections across searches',()=>run(f=>{
@@ -39,17 +39,10 @@ test('drawer search and header select all only add eligible results and preserve
  input=f.dialogs.at(-1).dialog.querySelector('#pg-picker-search');input.value='张楠';input.oninput();all=f.dialogs.at(-1).dialog.querySelector('#pg-picker-all');all.checked=true;all.onchange();
  f.dialogs.at(-1).dialog.querySelector('[data-action="pg-picker-confirm"]').onclick();assert.match(f.ui.page(true),/2 位成员/);
  f.s.user='u1';f.ui.action('pg-picker-open',{panel:'projects'});all=f.dialogs.at(-1).dialog.querySelector('#pg-picker-all');all.checked=true;all.onchange();f.dialogs.at(-1).dialog.querySelector('[data-action="pg-picker-confirm"]').onclick();
- const html=f.ui.page(true);assert(!html.includes(`data-pg-role="${f.o.projects[0].id}"`));assert(html.includes(`data-pg-role="${f.o.projects[3].id}"`));
+ const html=f.ui.page(true);assert(html.includes(`data-pg-role="${f.o.projects[0].id}"`));assert(html.includes(`data-pg-role="${f.o.projects[3].id}"`));
 }));
 
-test('individual roles apply only on confirmation and persist through group save',()=>run(f=>{
- add(f,'members',['u2']);add(f,'projects',[f.o.projects[0].id]);
- f.ui.action('pg-personal-roles',{id:'u2'});let select=f.dialogs.at(-1).personal[0];select.value='贡献';select.onchange();assert(!f.ui.page(true).includes('class="badge">单独设置'));
- f.dialogs.at(-1).dialog.querySelector('[data-action="pg-personal-confirm"]').onclick();assert(f.ui.page(true).includes('class="badge">单独设置'));
- f.elements['#pg-name'].value='个人自定义角色';f.elements['#pg-form'].onsubmit({preventDefault(){}});f.elements['[data-action="pg-commit"]'].onclick();
- const group=f.o.permissionGroups.find(g=>g.name==='个人自定义角色');assert.equal(group.memberProjectRoles.u2[f.o.projects[0].id],'贡献');assert.equal(group.projects[f.o.projects[0].id],'查看');
-}));
-
+test('members are static identities and no individual override entry exists',()=>run(f=>{add(f,'members',['u2']);add(f,'projects',[f.o.projects[0].id]);const html=f.ui.page(true);assert(!html.includes('pg-inspect'));assert(!html.includes('单独设置'));assert(html.includes('data-pg-role'));assert(html.includes('pg-unselect-member'));}));
 test('project custom roles are private-only and show six avatars plus the complete member roster',()=>run(f=>{
  assert.equal(f.ui.groupFields(f.o.projects[0]),'');
  f.o.deploymentMode='private';

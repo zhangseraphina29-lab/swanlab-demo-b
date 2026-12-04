@@ -16,6 +16,8 @@
 - [design-reference/supabase/tokens.css:53](../../../design-reference/supabase/tokens.css) · 条件：`[data-design-system],
 [data-design-system][data-ds-mode="light"]`
   - 值：`"Source Code Pro", "Office Code Pro", Menlo, monospace`
+- [src/styles/figma-ui-new.css:349](../../../src/styles/figma-ui-new.css) · 条件：`html[data-demo="4"] body`
+  - 值：`"Inter Numerals","Source Code Pro","Office Code Pro",Menlo,monospace`
 
 这些是声明记录，并非浏览器计算值；具体元素还受选择器优先级、继承和媒体条件影响。
 

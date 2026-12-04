@@ -1,5 +1,6 @@
 import {storageTrendSeries,renderStorageTrend} from './storage-trend.js';
 export function renderUsagePage({state:s,model,esc,btn,badge,fmt,date}){
+ if(!model.isManager(s))return '<p>仅组织 Owner／管理员可查看组织用量</p>';
  const org=model.currentOrg(s),r=model.checkCapacity(org);
  const known=Number.isFinite(org.used)&&Number.isFinite(org.capacity)&&org.capacity>0;
  const quantity=value=>Number.isFinite(value)?fmt(value)+' GB':'—';
@@ -12,8 +13,8 @@ export function renderUsagePage({state:s,model,esc,btn,badge,fmt,date}){
  const archiveUsed=known?Math.min(Math.max(0,org.used),recycleBytes):0;
  const activeUsed=known?Math.max(0,org.used-archiveUsed):0;
  const storage=`<div class="billing-box">${warning}<div class="billing-usage-stats">${metric('已用存储',quantity(org.used))}${metric('总容量',quantity(org.capacity))}${metric('剩余容量',known?quantity(Math.max(0,org.capacity-org.used)):'—')}</div><div class="row between wrap">${badge(!known?'用量暂不可用':r.status==='full'?'容量已满':r.status==='warning'?'接近上限':'容量充足',!known?'':r.status==='normal'?'green':r.status==='full'?'red':'amber')}<span class="billing-secondary">当前占用快照 · 最近更新 ${esc(updated)}</span></div>${known?`<div class="bar ${r.status}" role="progressbar" aria-label="存储占用" aria-valuenow="${Math.min(100,Math.max(0,Math.round(r.ratio*100)))}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${quantity(org.used)} / ${quantity(org.capacity)}"><i class="storage-active" style="width:${Math.min(100,activeUsed/org.capacity*100)}%"></i><i class="storage-archived" style="width:${Math.max(0,Math.min(100-activeUsed/org.capacity*100,archiveUsed/org.capacity*100))}%"></i></div>`:''}<div class="usage-compact-facts storage-legend"><span><i class="storage-active"></i>项目 ${known?quantity(activeUsed):'—'}</span><span><i class="storage-archived"></i>归档 ${quantity(recycleBytes)}</span></div></div>`;
- const projects=org.projects.filter(p=>model.canAccessProject(s,p,org));
- const details=projects.length?`<div class="tablewrap"><table><thead><tr><th>项目</th><th>当前存储</th><th>最近更新</th></tr></thead><tbody>${projects.map(p=>`<tr><td>${btn(esc(p.name),'usageProjectPreview','usage-project-link',`data-variant="text" data-id="${esc(p.id)}"`)}</td><td>${quantity(p.bytes)}</td><td class="member-date">${esc(date(p.lastExperimentAt||p.updated))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="billing-empty">暂无可展示的项目存储</div>';
+ const projects=[...org.projects,...(org.recycle||[])];
+ const details=projects.length?`<div class="tablewrap"><table><thead><tr><th>项目</th><th>当前存储</th><th>最近更新</th></tr></thead><tbody>${projects.map(p=>`<tr><td>${btn(esc(p.name),'usageProjectPreview','usage-project-link',`data-variant="text" data-id="${esc(p.id)}"`)}${org.recycle?.some(item=>item.id===p.id)?' <span class="badge">已归档</span>':''}</td><td>${quantity(p.bytes)}</td><td class="member-date">${esc(date(p.lastExperimentAt||p.updated))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="billing-empty">暂无可展示的项目存储</div>';
  const trend=renderStorageTrend({series:storageTrendSeries(org,s.now),esc,fmt});
  return section('当前资源',storage,`<div class="row wrap">${link('管理存储','projectAdmin')}</div>`) +section('存储占用趋势',trend)
  +section(`按项目查看 <span class="usage-project-count">${projects.length} 个项目</span>`,details)

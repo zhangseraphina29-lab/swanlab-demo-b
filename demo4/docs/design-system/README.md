@@ -8,6 +8,8 @@
 - 当前仅主布局已拆为 React 组件，其余存在模板兼容层；目录名词不是可直接 import 的组件清单。
 最新基准：[Figma 页面、规范与组件复用](reference/figma-858.md)
 ## 基础与 Token
+- [产品风格 · Product Style](foundations/product-style.md) · [UI New 设计落地](FIGMA-UI-NEW.md)
+
 - [产品风格 · Product Style](foundations/product-style.md)
 - [设计 Token · Design Token](foundations/design-token.md)
 - [颜色 · Color](foundations/color.md)
@@ -69,7 +71,7 @@
 
 - [原型验证面板](patterns/verification-panel.md)
 
-- [自定义角色 · Custom Role](patterns/custom-role.md) · [项目范围与授权](patterns/project-access.md)
+- [自定义角色 · Custom Role](patterns/custom-role.md) · [项目范围与授权](patterns/project-access.md) · [授权对象选择](patterns/project-access-picker.md)
 
 - [组织概览 · Organization Overview](patterns/organization-overview.md)
 

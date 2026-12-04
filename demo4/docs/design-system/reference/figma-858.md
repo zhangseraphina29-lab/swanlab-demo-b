@@ -67,7 +67,7 @@ Figma 文件：[Swanlab-design-system](https://www.figma.com/design/sJaxB2QZUNnc
 
 - 原始节点导出：[frame-240.jsx](../../../design-reference/figma-858/frame-240.jsx)（其余同目录 12 帧）。这些是只读参考，不在构建入口导入。
 - 导出资源保存在 `public/assets/figma-858/`，不用临时 Figma URL。统计实验图标直接使用原稿 SVG；种子用户缺少自有头像时使用导出样例头像。
-- [共享样式与 Token](../../../src/styles/figma-system.css)，在 index.css 最后导入。
+- [共享样式与 Token](../../../src/styles/figma-system.css)，在 index.css 中于本次 figma-ui-new.css 修正层之前导入。
 - [布局组件](../../../src/components/DashboardLayout.jsx)、[统计组件](../../../src/components/OrganizationOverviewStats.jsx)、[页面与事件](../../../src/controller.js)。
 
 ## 验证记录
@@ -76,5 +76,5 @@ Figma 文件：[Swanlab-design-system](https://www.figma.com/design/sJaxB2QZUNnc
 - `npm run build`：通过；仍有原有 bundle 大小提示（主 JS 约 526KB）。
 - `docs:sync` 与 `docs:check`：通过。
 - 浏览器核对 1920×1080 与 867×702；核对概览坐标、项目三列/两列、创建表单、菜单、范围筛选即时更新、关闭和保留勾选、表格切换、取消创建及账户设置。
-- [概览截图](../../../design-reference/figma-858/verification/overview.jpg)、[项目截图](../../../design-reference/figma-858/verification/projects.jpg)、[创建截图](../../../design-reference/figma-858/verification/create-project.jpg)。
+- 原始验证截图未随仓库提交；保留上述验证记录作为历史记录。
 - 未新增后端接口；本地 demo 仍使用原有演示数据。

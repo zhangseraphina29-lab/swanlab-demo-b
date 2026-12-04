@@ -1,4 +1,4 @@
-@layer theme, base, components, utilities;
+@layer ui-border-width, ui-merge-fixes, theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./style.css";
@@ -18,3 +18,6 @@
 
 @source "../";
 @import "./figma-system.css";
+
+@import "./figma-ui-new.css";
+@import "./project-access-picker.css";

@@ -5,6 +5,8 @@
 <!-- generated:start -->
 | Token | 条件声明数 |
 | --- | ---: |
+| [`--danger-700`](../tokens/danger-700.md) | 2 |
+| [`--danger-800`](../tokens/danger-800.md) | 2 |
 | [`--danger-900`](../tokens/danger-900.md) | 2 |
 | [`--danger-action`](../tokens/danger-action.md) | 4 |
 | [`--danger-action-text`](../tokens/danger-action-text.md) | 2 |
@@ -30,10 +32,10 @@
 | [`--info-900`](../tokens/info-900.md) | 2 |
 | [`--info-bg`](../tokens/info-bg.md) | 4 |
 | [`--info-text`](../tokens/info-text.md) | 4 |
-| [`--ink`](../tokens/ink.md) | 12 |
+| [`--ink`](../tokens/ink.md) | 13 |
 | [`--interaction-hover`](../tokens/interaction-hover.md) | 2 |
 | [`--interaction-selected`](../tokens/interaction-selected.md) | 2 |
-| [`--muted`](../tokens/muted.md) | 12 |
+| [`--muted`](../tokens/muted.md) | 13 |
 | [`--neutral-100`](../tokens/neutral-100.md) | 2 |
 | [`--neutral-200`](../tokens/neutral-200.md) | 2 |
 | [`--neutral-300`](../tokens/neutral-300.md) | 2 |
@@ -63,6 +65,4 @@
 | [`--sb-brand`](../tokens/sb-brand.md) | 1 |
 | [`--sb-color-action-primary`](../tokens/sb-color-action-primary.md) | 2 |
 | [`--sb-color-action-text`](../tokens/sb-color-action-text.md) | 2 |
-| [`--sb-color-proposed-danger`](../tokens/sb-color-proposed-danger.md) | 2 |
-| [`--sb-color-proposed-focus-strong`](../tokens/sb-color-proposed-focus-strong.md) | 3 |
 <!-- generated:end -->

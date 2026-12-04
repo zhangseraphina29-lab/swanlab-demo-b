@@ -1,11 +1,13 @@
 // QingIcon 2.0.8 · https://qingicon.com · locally bundled line SVGs
 export const iconNodes = {
+  "adminDashboard": '<path d="M8 21v-3.8A8 8 0 1 1 19 9.8l2 3.2-3 1.2V18h-4v3H8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.3V6.4m0 5.2v1.1M6.8 9h1.1m5.2 0h1.1M7.9 6.4l.8.8m3.6 3.6.8.8m-5.2 0 .8-.8m3.6-3.6.8-.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  "manageProject": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 9.75V4H4v16h5.75M4 12h6.145M10 8H8m.57 8H8m8.745-3.5v.944m0 0a3.306 3.306 0 0 0 0 6.612m0-6.612a3.306 3.306 0 0 1 0 6.612m0 0V21m3.006-7.258-.667.667m-4.675 4.675-.668.668M21 16.745h-.944m-6.612 0H12.5m7.258 3.007-.668-.668m-4.674-4.675-.668-.668\" data-role=\"stroke\"/></g>",
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6.2 6.2A19 19 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5.8-1.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 3H5a2 2 0 0 0-2 2v11"/>',
   "refresh": '<path d="M20 7v5h-5M4 17v-5h5M6.1 6.1A8 8 0 0 1 19.5 9M4.5 15a8 8 0 0 0 13.4 2.9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
-  "book": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 20V8m0 12H3.75V4H8a4 4 0 0 1 4 4m0 12h8.25V4H16a4 4 0 0 0-4 4m0 12v1\" data-role=\"stroke\"/></g>",
+  "book": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v15m0 0s1.889-1 4.25-1 4.25 1 4.25 1V5s-1.889-1-4.25-1S12 5 12 5s-1.889-1-4.25-1S3.5 5 3.5 5v15s1.889-1 4.25-1S12 20 12 20\" data-role=\"stroke\"/></g>",
   "bolt": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m21 10-8-1V1.5L3 14l8 1v7.5z\" data-role=\"stroke\"/></g>",
   "github": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m7 7-5 5 5 5M17 7l5 5-5 5M14.5 3l-5 18\" data-role=\"stroke\"/></g>",
   "sun": "<g data-style=\"line\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2v1.5m0 17V22m7.073-17.075-1.061 1.061M5.99 18.006l-1.06 1.061M22 11.997h-1.5m-17 0H2m17.075 7.072-1.06-1.06M5.994 5.986l-1.061-1.06M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0\" data-role=\"stroke\"/></g>",

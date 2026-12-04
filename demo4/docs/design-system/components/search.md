@@ -1,5 +1,9 @@
 # 搜索框 · Search
 
+2026-12-03 后续修正：共用 `.search` 外框承载边框、hover 与 1px 紫色聚焦；内部 input 始终无边框、无 outline、透明底。设置搜索框高度 32px，项目工具栏保持 30px；图标垂直居中。修复混合 ID 的 `:is()` 选择器优先级造成的内层描边覆盖。
+
+2026-12-03 修正全局搜索聚焦：只有 command-search 外容器显示 1px #594DB9 内描边，内部 input 不显示 outline、border 或阴影，避免双层焦点框。
+
 [返回总目录](../README.md) · [规则来源与取舍](../reference/rule-sources.md)
 
 ## 已确定规则
